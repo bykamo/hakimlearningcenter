@@ -741,7 +741,7 @@
         var(--paper-100);
       color: var(--ink-dark);
       border-radius: var(--radius-lg);
-      padding: 24px 20px 22px;
+      padding: 20px 18px 22px;
       box-shadow: var(--shadow-deep);
       border: 2px solid rgba(255, 255, 255, 0.85);
       transform: rotate(-0.8deg);
@@ -771,7 +771,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 8px;
+      margin-top: 4px;
       margin-bottom: 14px;
     }
 
@@ -784,7 +784,8 @@
     }
 
     .mode-badge {
-      display: inline-flex;
+      /* Disembunyikan di mobile (<640px) agar tidak dobel dengan label navbar */
+      display: none;
       align-items: center;
       gap: 7px;
       background: var(--pare-teal-soft);
@@ -814,9 +815,9 @@
     }
 
     .hero-logo-stamp {
-      width: 72px;
-      height: 72px;
-      padding: 5px;
+      width: 64px;
+      height: 64px;
+      padding: 4px;
       border-radius: 50%;
       background: radial-gradient(circle, #FFFFFF 55%, #FFF8E1 100%);
       border: 2.5px dashed var(--pare-teal);
@@ -857,15 +858,17 @@
     }
 
     .postmark-ring {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-block;
+      max-width: 100%;
       border: 2px solid rgba(13, 108, 224, 0.5);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 5px 12px;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      text-wrap: balance;
       color: var(--paris-900);
       letter-spacing: 0.03em;
       background: rgba(255, 255, 255, 0.68);
@@ -2359,6 +2362,60 @@
       line-height: 1.5;
     }
 
+    .form-ig-row {
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .form-ig-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 6px 10px;
+      border-radius: 10px;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.45;
+      text-align: center;
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .form-ig-icon {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      vertical-align: -0.18em;
+      margin-right: 6px;
+    }
+
+    .form-ig-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(69, 80, 102, 0.4);
+    }
+
+    .form-ig-text strong {
+      font-weight: 700;
+      color: var(--paris-900);
+    }
+
+    .form-ig-link:hover,
+    .form-ig-link:hover .form-ig-text strong {
+      color: var(--paris-700);
+    }
+
+    .form-ig-link:hover .form-ig-text {
+      text-decoration-color: currentColor;
+    }
+
+    .form-ig-link:focus-visible {
+      outline-color: var(--paris-700);
+    }
+
     /* ============================================================
        FOOTER
        ============================================================ */
@@ -2412,6 +2469,31 @@
     }
     .footer-inline-link:hover {
       color: #FFFFFF;
+    }
+
+    .footer-ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-top: 6px;
+      padding: 6px 2px;
+      color: var(--ink-light);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+    .footer-ig-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--berlin-gold-bright);
+    }
+    .footer-ig-link:hover {
+      color: var(--berlin-gold-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .footer-links {
@@ -2510,9 +2592,25 @@
         padding: 10px 12px;
         gap: 8px;
       }
+      .postcard-top-row {
+        margin-top: 8px;
+      }
+      .mode-badge {
+        display: inline-flex;
+      }
+      .postmark-ring {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        line-height: 1.6;
+        text-align: left;
+        text-wrap: wrap;
+      }
       .hero-logo-stamp {
         width: 94px;
         height: 94px;
+        padding: 5px;
       }
       .stamp-box {
         display: block;
@@ -4067,6 +4165,11 @@
                 </svg>
                 Kirim ke WhatsApp Admin
               </button>
+              <div class="form-ig-row">
+                <a class="form-ig-link" href="https://www.instagram.com/hakimlcpare" target="_blank" rel="noopener noreferrer">
+                  <span><svg class="form-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg><span class="form-ig-text">Lihat kegiatan kelas di Instagram <strong>@hakimlcpare</strong></span></span>
+                </a>
+              </div>
             </div>
           </form>
         </div>
@@ -4088,6 +4191,14 @@
             Mode belajar: <strong>Online (jam fleksibel)</strong> &middot; <strong>Offline tatap muka di Pare</strong>.<br/>
             Alamat: Jl. Krakatau No. 62, Tulungrejo, Pare &middot; <a class="footer-inline-link" href="https://share.google/ncJcxyfSZCNutGvRH" target="_blank" rel="noopener noreferrer">Lihat di Google Maps &#8599;</a>
           </p>
+          <a class="footer-ig-link" href="https://www.instagram.com/hakimlcpare" target="_blank" rel="noopener noreferrer" aria-label="Instagram Hakim Learning Center @hakimlcpare">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span>@hakimlcpare</span>
+          </a>
         </div>
 
         <ul class="footer-links" aria-label="Tautan footer">
