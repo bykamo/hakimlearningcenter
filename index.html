@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Hakim Learning Center — Kursus Bahasa Prancis &amp; Jerman Online Fleksibel &amp; Offline Kediri</title>
-  <meta name="description" content="Kursus Bahasa Prancis dan Jerman level A1–B2 di Hakim Learning Center. Kelas online dengan jam fleksibel dan kelas offline tatap muka di Kota Kediri. Persiapan arah DELF/DALF &amp; Goethe-Zertifikat." />
+  <title>Hakim Learning Center — Kursus Bahasa Prancis &amp; Jerman Online Fleksibel &amp; Offline Pare, Kediri</title>
+  <meta name="description" content="Kursus Bahasa Prancis dan Jerman level A1–B1 di Hakim Learning Center. Kelas online dengan jam fleksibel dan kelas offline tatap muka di Pare, Kediri. Fokus membangun kemampuan komunikasi A1–B1 dari nol." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
-  <meta property="og:title" content="Hakim Learning Center — Dari Kediri ke Paris &amp; Berlin" />
-  <meta property="og:description" content="Belajar Bahasa Prancis &amp; Jerman A1–B2. Kelas online jam fleksibel menyesuaikan jadwalmu, atau offline tatap muka di Kota Kediri." />
+  <meta property="og:title" content="Hakim Learning Center — Dari Pare, Kediri ke Paris &amp; Berlin" />
+  <meta property="og:description" content="Belajar Bahasa Prancis &amp; Jerman A1–B1. Kelas online jam fleksibel menyesuaikan jadwalmu, atau offline tatap muka di Pare, Kediri." />
   <meta property="og:url" content="https://bykamo.github.io/hakimlearningcenter/" />
   <meta property="og:image" content="https://bykamo.github.io/hakimlearningcenter/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://bykamo.github.io/hakimlearningcenter/" />
   <meta name="theme-color" content="#14264A" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314264A'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23E2A832' stroke-width='2.5' stroke-dasharray='5 3'/%3E%3Cpath d='M32 6h21a5 5 0 0 1 5 5v21H32Z' fill='%231B1E23'/%3E%3Crect x='32' y='6' width='26' height='6' rx='2' fill='%23E2A832'/%3E%3Crect x='6' y='52' width='26' height='6' rx='2' fill='%23C83440'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23FBF5E9'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,32 +28,33 @@
        Mobile-first mulai dari 360px
        ============================================================ */
     :root {
-      /* Paris */
+      /* Paris (diselaraskan halus dengan biru logo) */
       --paris-950: #0C1830;
       --paris-900: #14264A;
-      --paris-800: #1E3A6E;
-      --paris-700: #2C5399;
+      --paris-800: #1B3D78;
+      --paris-700: #1759B8;
+      --logo-blue: #0D6CE0;
       --paris-red: #C83440;
       --paris-red-bright: #E24C58;
       --paris-rose: #FBE6E8;
 
-      /* Berlin */
+      /* Berlin (diselaraskan halus dengan emas logo) */
       --berlin-950: #111317;
       --berlin-900: #1B1E23;
       --berlin-800: #272C34;
       --berlin-700: #363D49;
-      --berlin-gold: #E2A832;
-      --berlin-gold-bright: #F4C860;
+      --berlin-gold: #EAB31C;
+      --berlin-gold-bright: #FCD34D;
       --berlin-cream: #FFF4D6;
 
-      /* Kediri / Postcard */
+      /* Pare–Kediri / Postcard (diselaraskan dengan hijau pita logo) */
       --paper-50: #FDF9F1;
       --paper-100: #FBF5E9;
       --paper-200: #F2E6CF;
       --paper-300: #E3D2B2;
-      --kediri-teal: #186454;
-      --kediri-teal-dark: #0F463B;
-      --kediri-teal-soft: #E1F2EE;
+      --kediri-teal: #0A6438;
+      --kediri-teal-dark: #054525;
+      --kediri-teal-soft: #E1F3E8;
 
       /* WhatsApp */
       --wa: #1A8754;
@@ -309,6 +310,17 @@
       border-color: #FFFFFF;
     }
 
+    .btn-catalog {
+      background: #EBF3FF;
+      color: var(--paris-900);
+      border-color: var(--logo-blue);
+    }
+    .btn-catalog:hover {
+      background: var(--logo-blue);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
     .btn-block {
       width: 100%;
     }
@@ -355,50 +367,44 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       min-height: 48px;
       padding-right: 4px;
       min-width: 0;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      aspect-ratio: 512 / 507;
       flex-shrink: 0;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--paris-800) 0%, var(--paris-800) 50%, var(--berlin-900) 50%, var(--berlin-900) 100%);
-      border: 2px solid var(--berlin-gold);
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--paper-50);
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.32));
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      line-height: 1.08;
       min-width: 0;
     }
 
     .brand-name {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 0.9rem;
+      line-height: 1.08;
+      color: #FFFFFF;
     }
 
     .brand-sub {
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--berlin-gold-bright);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       white-space: nowrap;
+      margin-top: 2px;
     }
 
     .header-actions {
@@ -692,11 +698,19 @@
 
     .postcard-top-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 12px;
+      margin-top: 8px;
       margin-bottom: 14px;
+    }
+
+    .postcard-meta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
     }
 
     .mode-badge {
@@ -705,8 +719,8 @@
       gap: 7px;
       background: var(--kediri-teal-soft);
       color: var(--kediri-teal-dark);
-      border: 1.5px solid rgba(24, 100, 84, 0.35);
-      padding: 7px 12px;
+      border: 1.5px solid rgba(10, 100, 56, 0.4);
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 0.8125rem;
       font-weight: 700;
@@ -717,31 +731,52 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--wa);
+      background: var(--kediri-teal);
       flex-shrink: 0;
     }
 
-    /* Stamp + Postmark on hero postcard */
+    /* Official Logo Stamp + Postage Stamp on hero postcard */
     .postage-cluster {
-      display: none;
+      display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
+    }
+
+    .hero-logo-stamp {
+      width: 72px;
+      height: 72px;
+      padding: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 55%, #FFF8E1 100%);
+      border: 2.5px dashed var(--kediri-teal);
+      box-shadow: 0 4px 12px rgba(12, 24, 48, 0.16), 0 0 0 3px rgba(234, 179, 28, 0.35);
+      display: grid;
+      place-items: center;
+      transform: rotate(4deg);
+      flex-shrink: 0;
+    }
+
+    .hero-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .stamp-box {
+      display: none;
       width: 66px;
       padding: 5px;
       background: var(--paper-50);
-      border: 2px dashed var(--paris-800);
+      border: 2px dashed var(--logo-blue);
       border-radius: 4px;
       text-align: center;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-      transform: rotate(3deg);
+      transform: rotate(-3deg);
     }
 
     .stamp-box-inner {
-      background: linear-gradient(135deg, var(--paris-800) 0%, var(--paris-red) 52%, var(--berlin-gold) 100%);
+      background: linear-gradient(135deg, var(--paris-800) 0%, var(--logo-blue) 52%, var(--berlin-gold) 100%);
       color: #FFFFFF;
       padding: 7px 3px;
       font-family: var(--font-mono);
@@ -755,17 +790,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: 2px solid rgba(20, 38, 74, 0.55);
+      border: 2px solid rgba(13, 108, 224, 0.5);
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--paris-900);
-      letter-spacing: 0.04em;
-      background: rgba(255, 255, 255, 0.55);
-      margin-bottom: 10px;
-      transform: rotate(-1.5deg);
+      letter-spacing: 0.03em;
+      background: rgba(255, 255, 255, 0.68);
+      transform: rotate(-1.2deg);
     }
 
     .hero-title {
@@ -1144,31 +1178,13 @@
       line-height: 1.5;
     }
 
-    .dest-exam-note {
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.875rem;
-      line-height: 1.5;
-      border: 1px dashed;
-    }
-    .dest-card--fr .dest-exam-note {
-      background: rgba(200, 52, 64, 0.16);
-      border-color: rgba(255, 186, 192, 0.5);
-      color: #FFECEE;
-    }
-    .dest-card--de .dest-exam-note {
-      background: rgba(226, 168, 50, 0.14);
-      border-color: rgba(244, 200, 96, 0.55);
-      color: #FFF4DC;
-    }
-
     .dest-cta-wrap {
       margin-top: auto;
       padding-top: 4px;
     }
 
     /* ============================================================
-       4. ROADMAP A1–B2 — BOARDING PASS / TIKET PERJALANAN
+       4. ROADMAP A1–B1 — BOARDING PASS / TIKET PERJALANAN
        ============================================================ */
     .roadmap-section {
       background:
@@ -1391,12 +1407,12 @@
     }
 
     /* ============================================================
-       5. MODE BELAJAR — ONLINE FLEKSIBEL vs OFFLINE KEDIRI
+       5. MODE BELAJAR — ONLINE FLEKSIBEL vs OFFLINE PARE, KEDIRI
        ============================================================ */
     .mode-section {
-      background: linear-gradient(180deg, #E8F1EE 0%, #DFEAE7 100%);
-      border-top: 2px solid rgba(24, 100, 84, 0.2);
-      border-bottom: 2px solid rgba(24, 100, 84, 0.2);
+      background: linear-gradient(180deg, #E7F2EC 0%, #DCECE3 100%);
+      border-top: 2px solid rgba(10, 100, 56, 0.22);
+      border-bottom: 2px solid rgba(10, 100, 56, 0.22);
     }
 
     .mode-grid {
@@ -1606,6 +1622,10 @@
       gap: 10px;
     }
 
+    .ticket-head > div {
+      min-width: 0;
+    }
+
     .ticket-card.is-featured .ticket-head {
       background: linear-gradient(135deg, var(--berlin-900) 0%, var(--paris-900) 100%);
       color: #FFFFFF;
@@ -1626,9 +1646,15 @@
 
     .ticket-name {
       font-family: var(--font-display);
-      font-size: 1.625rem;
+      font-size: 1.45rem;
       margin: 2px 0 0;
-      line-height: 1.15;
+      line-height: 1.2;
+      overflow-wrap: break-word;
+    }
+
+    .ticket-name--long {
+      font-size: 1.22rem;
+      line-height: 1.25;
     }
 
     .ticket-badge {
@@ -1701,6 +1727,13 @@
     .ticket-cta {
       margin-top: auto;
       padding-top: 4px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .ticket-cta .btn {
+      font-size: 0.9375rem;
+      padding: 11px 16px;
     }
 
     /* ============================================================
@@ -2098,12 +2131,28 @@
       gap: 24px;
     }
 
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer-logo {
+      height: 48px;
+      width: auto;
+      aspect-ratio: 512 / 507;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
     .footer-brand-name {
       font-family: var(--font-display);
       font-size: 1.375rem;
       font-weight: 700;
       color: #FFFFFF;
-      margin: 0 0 6px;
+      margin: 0;
+      line-height: 1.18;
     }
 
     .footer-desc {
@@ -2177,6 +2226,16 @@
        RESPONSIVE ENHANCEMENTS (>= 640px, >= 768px, >= 1024px)
        ============================================================ */
     @media (min-width: 640px) {
+      :root {
+        --header-h: 70px;
+      }
+      .brand-logo {
+        height: 50px;
+      }
+      .brand-name {
+        font-size: 1.05rem;
+        white-space: nowrap;
+      }
       .hero-scene-wrap {
         height: 290px;
       }
@@ -2188,8 +2247,12 @@
       .scene-bubble--fr2 { left: 26%; top: 88px; font-size: 0.875rem; }
       .scene-bubble--de1 { right: 28px; top: 24px; }
       .scene-bubble--de2 { right: 25%; top: 88px; font-size: 0.875rem; }
-      .postage-cluster {
-        display: flex;
+      .hero-logo-stamp {
+        width: 94px;
+        height: 94px;
+      }
+      .stamp-box {
+        display: block;
       }
       .hero-postcard {
         padding: 32px 32px 28px;
@@ -2312,8 +2375,8 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#atas" aria-label="Hakim Learning Center, kembali ke atas">
-        <span class="brand-mark" aria-hidden="true">H</span>
+      <a class="brand" href="#atas" aria-label="Hakim Learning Center Pare–Kediri, kembali ke atas">
+        <img class="brand-logo" src="logo.webp" alt="Logo Hakim Learning Center Pare–Kediri" width="512" height="507" decoding="async" />
         <span class="brand-text">
           <span class="brand-name" data-brand-name>Hakim Learning Center</span>
           <span class="brand-sub">Prancis &amp; Jerman</span>
@@ -2324,7 +2387,7 @@
         <a href="#jalur">Jalur</a>
         <a href="#level">Level</a>
         <a href="#mode-belajar">Mode</a>
-        <a href="#paket">Paket</a>
+        <a href="#paket">Program</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -2350,10 +2413,10 @@
   <div class="mobile-drawer" id="mobileDrawer" aria-label="Menu cepat HP">
     <nav>
       <a href="#jalur">Jalur Prancis &amp; Jerman</a>
-      <a href="#level">Roadmap A1–B2</a>
-      <a href="#mode-belajar">Online &amp; Kediri</a>
+      <a href="#level">Roadmap A1–B1</a>
+      <a href="#mode-belajar">Online &amp; Pare</a>
       <a href="#metode">Metode Belajar</a>
-      <a href="#paket">Paket Kelas</a>
+      <a href="#paket">Program Katalog</a>
       <a href="#faq">Tanya Jawab</a>
     </nav>
   </div>
@@ -2568,30 +2631,34 @@
       <div class="container hero-card-wrap">
         <div class="hero-postcard">
           <div class="postcard-top-row">
-            <span class="mode-badge">
-              <span class="mode-dot" aria-hidden="true"></span>
-              Online fleksibel &middot; Offline di Kediri
-            </span>
+            <div class="postcard-meta-stack">
+              <span class="mode-badge">
+                <span class="mode-dot" aria-hidden="true"></span>
+                Online fleksibel &middot; Offline di Pare
+              </span>
+              <span class="postmark-ring" aria-hidden="true">PARE–KEDIRI &rarr; PARIS &middot; BERLIN</span>
+            </div>
 
-            <div class="postage-cluster" aria-hidden="true">
-              <div class="stamp-box">
-                <div class="stamp-box-inner">A1–B2<br/>FR · DE</div>
+            <div class="postage-cluster">
+              <div class="stamp-box" aria-hidden="true">
+                <div class="stamp-box-inner">A1–B1<br/>FR · DE</div>
+              </div>
+              <div class="hero-logo-stamp">
+                <img class="hero-logo-img" src="logo.webp" alt="Logo resmi Hakim Learning Center Pare–Kediri" width="512" height="507" decoding="async" />
               </div>
             </div>
           </div>
 
-          <span class="postmark-ring" aria-hidden="true">KEDIRI &rarr; PARIS &middot; BERLIN</span>
-
           <h1 class="hero-title">
-            Dari Kediri, sapa <span class="accent-fr">Paris</span> &amp; <span class="accent-de">Berlin</span> dengan percaya diri
+            Dari Pare–Kediri, sapa <span class="accent-fr">Paris</span> &amp; <span class="accent-de">Berlin</span> dengan percaya diri
           </h1>
 
           <p class="hero-sub">
-            Kursus <strong>Bahasa Prancis &amp; Jerman</strong> level A1–B2 dari nol sampai siap bicara. Jam online menyesuaikan jadwalmu, atau tatap muka di Kota Kediri.
+            Kursus <strong>Bahasa Prancis &amp; Jerman</strong> level A1–B1 dari nol sampai siap bicara. Jam online menyesuaikan jadwalmu, atau tatap muka di Pare, Kediri.
           </p>
 
           <div class="hero-route-strip" aria-hidden="true">
-            <span>KDR</span>
+            <span>PARE–KDR</span>
             <span class="hero-route-line">
               <span class="hero-route-plane">&#9992;</span>
             </span>
@@ -2613,7 +2680,7 @@
           <p class="hero-mini-note">
             <span>&#10003; Mulai dari nol</span>
             <span>&#10003; Kelas kecil</span>
-            <span>&#10003; Arah DELF &amp; Goethe</span>
+            <span>&#10003; Level A1–B1</span>
           </p>
         </div>
       </div>
@@ -2693,7 +2760,7 @@
         <div class="section-head reveal">
           <span class="eyebrow eyebrow--light">2 Tujuan Populer</span>
           <h2 class="section-title" id="jalur-heading">Pilih kartu pos tujuanmu</h2>
-          <p class="section-lead">Dua bahasa, dua jalur persiapan yang berbeda. Kamu bisa fokus satu dulu atau konsultasi mana yang paling pas.</p>
+          <p class="section-lead">Dua bahasa, dua jalur belajar yang berbeda. Kamu bisa fokus satu dulu atau konsultasi mana yang paling pas.</p>
         </div>
 
         <div class="tracks-grid">
@@ -2751,13 +2818,9 @@
                 </li>
                 <li>
                   <span class="dest-icon" aria-hidden="true">&#128221;</span>
-                  <span><strong>Arah ujian:</strong> Latihan persiapan <strong>DELF/DALF</strong> (A1–B2).</span>
+                  <span><strong>Fokus level:</strong> Penguasaan kemampuan <strong>A1–B1</strong> bertahap dari dasar.</span>
                 </li>
               </ul>
-
-              <div class="dest-exam-note">
-                Catatan jujur: Hakim Learning Center membantu <strong>persiapan</strong> ujian DELF/DALF, bukan penyelenggara resmi ujian.
-              </div>
 
               <div class="dest-cta-wrap">
                 <a class="btn btn-paris btn-block" href="#daftar" data-wa="prancis">
@@ -2824,13 +2887,9 @@
                 </li>
                 <li>
                   <span class="dest-icon" aria-hidden="true">&#128221;</span>
-                  <span><strong>Arah ujian:</strong> Latihan persiapan <strong>Goethe-Zertifikat</strong> (A1–B2).</span>
+                  <span><strong>Fokus level:</strong> Penguasaan kemampuan <strong>A1–B1</strong> bertahap dari dasar.</span>
                 </li>
               </ul>
-
-              <div class="dest-exam-note">
-                Catatan jujur: Hakim Learning Center membantu <strong>persiapan</strong> Goethe-Zertifikat, bukan penyelenggara resmi ujian.
-              </div>
 
               <div class="dest-cta-wrap">
                 <a class="btn btn-gold btn-block" href="#daftar" data-wa="jerman">
@@ -2845,21 +2904,21 @@
 
     <div class="airmail-stripe" aria-hidden="true"></div>
 
-    <!-- 4. ROADMAP A1–B2 — BOARDING PASS -->
+    <!-- 4. ROADMAP A1–B1 — BOARDING PASS -->
     <section class="roadmap-section section-pad" id="level" aria-labelledby="level-heading">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow eyebrow--navy">Peta Level A1–B2</span>
+          <span class="eyebrow eyebrow--navy">Peta Level A1–B1</span>
           <h2 class="section-title" id="level-heading">Tiket perjalanan belajarmu</h2>
           <p class="section-lead">Setiap level adalah satu stasiun kemampuan nyata. Pilih bahasa untuk lihat rutenya.</p>
         </div>
 
         <div class="roadmap-tabs" role="tablist" aria-label="Pilih roadmap bahasa">
           <button class="tab-btn" type="button" role="tab" id="tab-fr" data-lang="fr" aria-selected="true" aria-controls="panel-fr">
-            <span>&#127467;&#127479;</span> Prancis (DELF)
+            <span>&#127467;&#127479;</span> Prancis
           </button>
           <button class="tab-btn" type="button" role="tab" id="tab-de" data-lang="de" aria-selected="false" aria-controls="panel-de">
-            <span>&#127465;&#127466;</span> Jerman (Goethe)
+            <span>&#127465;&#127466;</span> Jerman
           </button>
         </div>
 
@@ -2869,7 +2928,7 @@
             <article class="boarding-pass">
               <div class="bp-stub bp-stub--fr">
                 <div>
-                  <span class="bp-route">STASIUN 1 &middot; KDR &rarr; FR</span>
+                  <span class="bp-route">STASIUN 1 &middot; PARE &rarr; FR</span>
                   <h3 class="bp-title">Pemula Dasar</h3>
                 </div>
                 <div class="bp-stamp" aria-hidden="true">A1</div>
@@ -2880,7 +2939,7 @@
                 <p class="bp-desc">Perkenalan diri, menyapa, angka, waktu, memesan makanan, dan kalimat pendek sehari-hari.</p>
                 <div class="bp-footer">
                   <span class="bp-phrase bp-phrase--fr">“Je m'appelle…” = Nama saya…</span>
-                  <span class="bp-tag">Arah DELF A1</span>
+                  <span class="bp-tag">Level A1</span>
                 </div>
               </div>
             </article>
@@ -2888,7 +2947,7 @@
             <article class="boarding-pass">
               <div class="bp-stub bp-stub--fr">
                 <div>
-                  <span class="bp-route">STASIUN 2 &middot; KDR &rarr; FR</span>
+                  <span class="bp-route">STASIUN 2 &middot; PARE &rarr; FR</span>
                   <h3 class="bp-title">Dasar Lanjutan</h3>
                 </div>
                 <div class="bp-stamp" aria-hidden="true">A2</div>
@@ -2899,7 +2958,7 @@
                 <p class="bp-desc">Cerita rutinitas, keluarga, belanja, transportasi, serta percakapan sederhana soal masa lalu dan rencana.</p>
                 <div class="bp-footer">
                   <span class="bp-phrase bp-phrase--fr">“Où est la gare ?” = Di mana stasiunnya?</span>
-                  <span class="bp-tag">Arah DELF A2</span>
+                  <span class="bp-tag">Level A2</span>
                 </div>
               </div>
             </article>
@@ -2907,7 +2966,7 @@
             <article class="boarding-pass">
               <div class="bp-stub bp-stub--fr">
                 <div>
-                  <span class="bp-route">STASIUN 3 &middot; KDR &rarr; FR</span>
+                  <span class="bp-route">STASIUN 3 &middot; PARE &rarr; FR</span>
                   <h3 class="bp-title">Mandiri Awal</h3>
                 </div>
                 <div class="bp-stamp" aria-hidden="true">B1</div>
@@ -2918,26 +2977,7 @@
                 <p class="bp-desc">Menyampaikan pendapat, bercerita pengalaman, serta lebih siap menghadapi situasi studi, kerja, atau traveling.</p>
                 <div class="bp-footer">
                   <span class="bp-phrase bp-phrase--fr">“À mon avis…” = Menurut saya…</span>
-                  <span class="bp-tag">Arah DELF B1</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="boarding-pass">
-              <div class="bp-stub bp-stub--fr">
-                <div>
-                  <span class="bp-route">STASIUN 4 &middot; KDR &rarr; FR</span>
-                  <h3 class="bp-title">Mandiri Lancar</h3>
-                </div>
-                <div class="bp-stamp" aria-hidden="true">B2</div>
-                <span class="bp-notch bp-notch--l" aria-hidden="true"></span>
-                <span class="bp-notch bp-notch--r" aria-hidden="true"></span>
-              </div>
-              <div class="bp-body">
-                <p class="bp-desc">Diskusi lebih dalam, argumen terstruktur, membaca teks lebih kompleks, dan lebih percaya diri di lingkungan akademik.</p>
-                <div class="bp-footer">
-                  <span class="bp-phrase bp-phrase--fr">“D'une part…” = Di satu sisi…</span>
-                  <span class="bp-tag">Arah DELF B2</span>
+                  <span class="bp-tag">Level B1</span>
                 </div>
               </div>
             </article>
@@ -2950,7 +2990,7 @@
             <article class="boarding-pass">
               <div class="bp-stub bp-stub--de">
                 <div>
-                  <span class="bp-route">STASIUN 1 &middot; KDR &rarr; DE</span>
+                  <span class="bp-route">STASIUN 1 &middot; PARE &rarr; DE</span>
                   <h3 class="bp-title">Pemula Dasar</h3>
                 </div>
                 <div class="bp-stamp" aria-hidden="true">A1</div>
@@ -2961,7 +3001,7 @@
                 <p class="bp-desc">Perkenalan diri, pelafalan dasar, angka, jam, belanja sederhana, dan mengisi formulir singkat.</p>
                 <div class="bp-footer">
                   <span class="bp-phrase bp-phrase--de">“Ich heiße…” = Nama saya…</span>
-                  <span class="bp-tag">Arah Goethe A1</span>
+                  <span class="bp-tag">Level A1</span>
                 </div>
               </div>
             </article>
@@ -2969,7 +3009,7 @@
             <article class="boarding-pass">
               <div class="bp-stub bp-stub--de">
                 <div>
-                  <span class="bp-route">STASIUN 2 &middot; KDR &rarr; DE</span>
+                  <span class="bp-route">STASIUN 2 &middot; PARE &rarr; DE</span>
                   <h3 class="bp-title">Dasar Lanjutan</h3>
                 </div>
                 <div class="bp-stamp" aria-hidden="true">A2</div>
@@ -2980,7 +3020,7 @@
                 <p class="bp-desc">Percakapan keseharian, pekerjaan, tempat tinggal, serta memahami pesan singkat dan pengumuman umum.</p>
                 <div class="bp-footer">
                   <span class="bp-phrase bp-phrase--de">“Ich wohne in…” = Saya tinggal di…</span>
-                  <span class="bp-tag">Arah Goethe A2</span>
+                  <span class="bp-tag">Level A2</span>
                 </div>
               </div>
             </article>
@@ -2988,7 +3028,7 @@
             <article class="boarding-pass">
               <div class="bp-stub bp-stub--de">
                 <div>
-                  <span class="bp-route">STASIUN 3 &middot; KDR &rarr; DE</span>
+                  <span class="bp-route">STASIUN 3 &middot; PARE &rarr; DE</span>
                   <h3 class="bp-title">Mandiri Awal</h3>
                 </div>
                 <div class="bp-stamp" aria-hidden="true">B1</div>
@@ -2996,29 +3036,10 @@
                 <span class="bp-notch bp-notch--r" aria-hidden="true"></span>
               </div>
               <div class="bp-body">
-                <p class="bp-desc">Menyampaikan alasan &amp; rencana, menulis pesan rapi, dan membangun pondasi umum untuk Ausbildung atau FSJ.</p>
+                <p class="bp-desc">Menyampaikan pendapat &amp; alasan, bercerita pengalaman, serta menghadapi situasi studi, kerja, traveling, dan pondasi awal Ausbildung atau FSJ.</p>
                 <div class="bp-footer">
                   <span class="bp-phrase bp-phrase--de">“Ich möchte…” = Saya ingin…</span>
-                  <span class="bp-tag">Arah Goethe B1</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="boarding-pass">
-              <div class="bp-stub bp-stub--de">
-                <div>
-                  <span class="bp-route">STASIUN 4 &middot; KDR &rarr; DE</span>
-                  <h3 class="bp-title">Mandiri Lancar</h3>
-                </div>
-                <div class="bp-stamp" aria-hidden="true">B2</div>
-                <span class="bp-notch bp-notch--l" aria-hidden="true"></span>
-                <span class="bp-notch bp-notch--r" aria-hidden="true"></span>
-              </div>
-              <div class="bp-body">
-                <p class="bp-desc">Berdiskusi topik kerja/studi secara lancar, menyusun argumen jelas, dan memahami teks berita maupun teknis umum.</p>
-                <div class="bp-footer">
-                  <span class="bp-phrase bp-phrase--de">“Meiner Meinung nach…” = Menurut saya…</span>
-                  <span class="bp-tag">Arah Goethe B2</span>
+                  <span class="bp-tag">Level B1</span>
                 </div>
               </div>
             </article>
@@ -3027,13 +3048,13 @@
       </div>
     </section>
 
-    <!-- 5. MODE BELAJAR: ONLINE FLEKSIBEL VS OFFLINE KEDIRI -->
+    <!-- 5. MODE BELAJAR: ONLINE FLEKSIBEL VS OFFLINE PARE, KEDIRI -->
     <section class="mode-section section-pad" id="mode-belajar" aria-labelledby="mode-heading">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow eyebrow--navy">Mode Kelas</span>
           <h2 class="section-title" id="mode-heading">Belajar dengan cara yang paling nyaman</h2>
-          <p class="section-lead">Pilih kelas online yang jamnya mengikuti aktivitasmu, atau datang tatap muka di Kota Kediri.</p>
+          <p class="section-lead">Pilih kelas online yang jamnya mengikuti aktivitasmu, atau datang tatap muka di Pare, Kediri.</p>
         </div>
 
         <div class="mode-grid">
@@ -3071,17 +3092,17 @@
               </svg>
             </div>
             <div>
-              <span class="mode-tag">Offline &middot; Kota Kediri</span>
-              <h3>Offline — tatap muka di Kediri</h3>
+              <span class="mode-tag">Offline &middot; Pare, Kediri</span>
+              <h3>Offline — tatap muka di Pare, Kediri</h3>
             </div>
             <ul class="mode-points">
               <li><span aria-hidden="true">&#10003;</span><span>Interaksi langsung di ruang belajar bersama pengajar.</span></li>
               <li><span aria-hidden="true">&#10003;</span><span>Cocok buat kamu yang lebih fokus tanpa layar.</span></li>
-              <li><span aria-hidden="true">&#10003;</span><span>Detail titik lokasi Kota Kediri dikirim admin lewat WhatsApp.</span></li>
+              <li><span aria-hidden="true">&#10003;</span><span>Detail titik lokasi di Pare, Kediri dikirim admin lewat WhatsApp.</span></li>
             </ul>
             <div class="mode-cta">
-              <a class="btn btn-paris btn-block" href="#daftar" data-wa="offlineKediri">
-                Tanya Kelas Offline Kediri &rarr;
+              <a class="btn btn-paris btn-block" href="#daftar" data-wa="offlinePare">
+                Tanya Kelas Offline Pare &rarr;
               </a>
             </div>
           </article>
@@ -3138,7 +3159,7 @@
             <div>
               <span class="stamp-code">CAP 03</span>
               <h3>Materi per level</h3>
-              <p>Disusun bertahap mengikuti standar A1 sampai B2 yang jelas.</p>
+              <p>Disusun bertahap mengikuti standar A1 sampai B1 yang jelas.</p>
             </div>
           </article>
 
@@ -3151,8 +3172,8 @@
             </div>
             <div>
               <span class="stamp-code">CAP 04</span>
-              <h3>Latihan arah ujian</h3>
-              <p>Biasakan format soal &amp; strategi menuju DELF/DALF atau Goethe-Zertifikat.</p>
+              <h3>Latihan soal &amp; simulasi percakapan</h3>
+              <p>Asah kemampuan mendengar, membaca, menulis, dan berbicara secara bertahap untuk level A1–B1.</p>
             </div>
           </article>
 
@@ -3190,50 +3211,24 @@
 
     <div class="airmail-stripe" aria-hidden="true"></div>
 
-    <!-- 7. PAKET KELAS — KARTU TIKET -->
+    <!-- 7. PROGRAM DARI KATALOG WHATSAPP -->
     <section class="packages-section section-pad" id="paket" aria-labelledby="paket-heading">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow eyebrow--light">Pilihan Tiket</span>
-          <h2 class="section-title" id="paket-heading">Paket kelas sesuai ritmemu</h2>
-          <p class="section-lead">Tersedia untuk mode online fleksibel maupun offline di Kota Kediri. Biaya lengkap tanya admin.</p>
+          <span class="eyebrow eyebrow--light">Katalog WhatsApp</span>
+          <h2 class="section-title" id="paket-heading">Program kelas kami</h2>
+          <p class="section-lead">Sesuai katalog WhatsApp resmi Hakim Learning Center Pare–Kediri. Harga, durasi, dan jadwal lengkap dikonfirmasi admin.</p>
         </div>
 
         <div class="pkg-grid">
-          <!-- REGULER -->
-          <article class="ticket-card reveal">
-            <div class="ticket-head">
-              <div>
-                <span class="ticket-code">TIKET 01 &middot; SANTAI</span>
-                <h3 class="ticket-name">Reguler</h3>
-              </div>
-            </div>
-            <div class="ticket-body">
-              <div class="ticket-price">
-                <span class="ticket-price-label">Biaya program</span>
-                <span class="ticket-price-value">Hubungi admin</span>
-              </div>
-              <ul class="ticket-list">
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Ritme belajar konsisten &amp; ringan.</span></li>
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Cocok untuk pemula sambil sekolah atau kuliah.</span></li>
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Kelas kelompok kecil, fokus praktik.</span></li>
-              </ul>
-              <div class="ticket-cta">
-                <a class="btn btn-outline-dark btn-block" href="#daftar" data-wa="paketReguler">
-                  Tanya Paket Reguler
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- INTENSIF -->
+          <!-- FRENCH COURSE INTENSIVE -->
           <article class="ticket-card is-featured reveal">
             <div class="ticket-head">
               <div>
-                <span class="ticket-code">TIKET 02 &middot; FOKUS</span>
-                <h3 class="ticket-name">Intensif</h3>
+                <span class="ticket-code">KATALOG 01 &middot; PRANCIS</span>
+                <h3 class="ticket-name">FRENCH Course Intensive</h3>
               </div>
-              <span class="ticket-badge">Paling dipilih</span>
+              <span class="ticket-badge">Katalog WA</span>
             </div>
             <div class="ticket-body">
               <div class="ticket-price">
@@ -3241,25 +3236,29 @@
                 <span class="ticket-price-value">Hubungi admin</span>
               </div>
               <ul class="ticket-list">
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Frekuensi pertemuan lebih padat.</span></li>
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Pas untuk kejar target studi, kerja, atau Ausbildung.</span></li>
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Latihan lebih sering arah DELF/Goethe.</span></li>
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Kursus intensif Bahasa Prancis level A1–B1.</span></li>
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Fokus kemampuan mendengar, membaca, menulis, dan berbicara bertahap.</span></li>
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Detail durasi, jadwal, dan biaya tanya langsung admin.</span></li>
               </ul>
               <div class="ticket-cta">
-                <a class="btn btn-gold btn-block" href="#daftar" data-wa="paketIntensif">
-                  Tanya Paket Intensif &rarr;
+                <a class="btn btn-catalog btn-block" href="https://wa.me/p/27230521386637350/6282332657247" target="_blank" rel="noopener noreferrer">
+                  Lihat di katalog WhatsApp &#8599;
+                </a>
+                <a class="btn btn-gold btn-block" href="#daftar" data-wa="frenchIntensive">
+                  Chat Admin WA &rarr;
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- PRIVATE -->
+          <!-- PRIVATE FRENCH/GERMAN/SPANISH ONLINE & OFFLINE -->
           <article class="ticket-card reveal">
             <div class="ticket-head">
               <div>
-                <span class="ticket-code">TIKET 03 &middot; PERSONAL</span>
-                <h3 class="ticket-name">Private</h3>
+                <span class="ticket-code">KATALOG 02 &middot; PRIVATE</span>
+                <h3 class="ticket-name ticket-name--long">Private French/<wbr>German/<wbr>Spanish Online &amp; Offline</h3>
               </div>
+              <span class="ticket-badge">Katalog WA</span>
             </div>
             <div class="ticket-body">
               <div class="ticket-price">
@@ -3267,13 +3266,45 @@
                 <span class="ticket-price-value">Hubungi admin</span>
               </div>
               <ul class="ticket-list">
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>1-on-1 dengan pengajar, tempo menyesuaikan kamu.</span></li>
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Jadwal paling fleksibel sesuai kesibukanmu.</span></li>
-                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Materi bisa difokuskan ke kebutuhan spesifikmu.</span></li>
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Kelas private Bahasa Prancis, Jerman, atau Spanyol (Spanyol khusus kelas private).</span></li>
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Online jam fleksibel atau offline tatap muka di Pare, Kediri.</span></li>
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Detail durasi, jadwal, dan biaya tanya langsung admin.</span></li>
               </ul>
               <div class="ticket-cta">
-                <a class="btn btn-outline-dark btn-block" href="#daftar" data-wa="paketPrivate">
-                  Tanya Paket Private
+                <a class="btn btn-catalog btn-block" href="https://wa.me/p/26829627993305975/6282332657247" target="_blank" rel="noopener noreferrer">
+                  Lihat di katalog WhatsApp &#8599;
+                </a>
+                <a class="btn btn-wa btn-block" href="#daftar" data-wa="privateCatalog">
+                  Chat Admin WA &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- KONSULTASI PROGRAM (NETRAL) -->
+          <article class="ticket-card reveal">
+            <div class="ticket-head">
+              <div>
+                <span class="ticket-code">NETRAL &middot; BANTUAN</span>
+                <h3 class="ticket-name">Konsultasi Program</h3>
+              </div>
+            </div>
+            <div class="ticket-body">
+              <div class="ticket-price">
+                <span class="ticket-price-label">Belum yakin pilih yang mana?</span>
+                <span class="ticket-price-value">Tanya admin</span>
+              </div>
+              <ul class="ticket-list">
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Bantu menentukan program yang paling cocok dengan tujuanmu.</span></li>
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Diskusi target level A1–B1 dan mode online fleksibel atau offline di Pare.</span></li>
+                <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Konfirmasi ketersediaan kelas &amp; biaya langsung lewat WhatsApp.</span></li>
+              </ul>
+              <div class="ticket-cta">
+                <a class="btn btn-wa btn-block" href="#daftar" data-wa="konsultasi">
+                  Tanya Program yang Cocok &rarr;
+                </a>
+                <a class="btn btn-outline-dark btn-block" href="#daftar">
+                  Isi Form Minat
                 </a>
               </div>
             </div>
@@ -3306,7 +3337,7 @@
             <div>
               <span class="itin-label">Langkah kedua</span>
               <h3>Konsultasi level &amp; tujuan</h3>
-              <p>Diskusi pilih Prancis/Jerman, targetmu, serta mode online fleksibel atau offline Kediri.</p>
+              <p>Diskusi pilih Prancis/Jerman (atau Spanyol khusus private), targetmu, serta mode online fleksibel atau offline di Pare.</p>
             </div>
           </article>
 
@@ -3365,14 +3396,14 @@
           <article class="testi-postcard reveal">
             <div class="testi-top">
               <span class="testi-label">Contoh — ganti dengan testimoni asli</span>
-              <span class="testi-stamp" aria-hidden="true">KDR</span>
+              <span class="testi-stamp" aria-hidden="true">PARE</span>
             </div>
-            <p class="testi-quote">“[Isi dengan pengalaman asli peserta kelas offline di Kota Kediri atau kelas private bersama pengajar.]”</p>
+            <p class="testi-quote">“[Isi dengan pengalaman asli peserta kelas offline di Pare, Kediri atau kelas private bersama pengajar.]”</p>
             <div class="testi-author">
               <div class="testi-avatar" aria-hidden="true">NP</div>
               <div>
                 <div class="testi-name">[Nama Peserta 3]</div>
-                <div class="testi-meta">Kelas Offline Kediri &middot; [Level]</div>
+                <div class="testi-meta">Kelas Offline Pare, Kediri &middot; [Level]</div>
               </div>
             </div>
           </article>
@@ -3402,11 +3433,11 @@
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p2" id="faq-t2">
-              <span>Kelasnya online atau offline di Kediri?</span>
+              <span>Kelasnya online atau offline di Pare, Kediri?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-p2" role="region" aria-labelledby="faq-t2" hidden>
-              <p>Dua-duanya tersedia. Kelas <strong>online</strong> jamnya fleksibel menyesuaikan jadwalmu. Kelas <strong>offline</strong> diadakan tatap muka di <strong>Kota Kediri</strong> — detail titik lokasi akan dikirim admin lewat WhatsApp.</p>
+              <p>Dua-duanya tersedia. Kelas <strong>online</strong> jamnya fleksibel menyesuaikan jadwalmu. Kelas <strong>offline</strong> diadakan tatap muka di <strong>Pare, Kediri</strong> — detail titik lokasi akan dikirim admin lewat WhatsApp.</p>
             </div>
           </div>
 
@@ -3416,17 +3447,17 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-p3" role="region" aria-labelledby="faq-t3" hidden>
-              <p>Durasi berbeda tiap orang, tergantung paket (Reguler/Intensif/Private), konsistensi latihan di luar kelas, dan level awalmu. Saat konsultasi, admin akan bantu memberi gambaran realistis sesuai targetmu.</p>
+              <p>Durasi berbeda tiap orang, tergantung program (FRENCH Course Intensive atau Private), konsistensi latihan di luar kelas, dan level awalmu. Saat konsultasi, admin akan bantu memberi gambaran realistis sesuai targetmu.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-p4" id="faq-t4">
-              <span>Apakah termasuk sertifikat DELF/DALF atau Goethe resmi?</span>
+              <span>Bisa belajar Bahasa Spanyol atau memilih kelas private?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-p4" role="region" aria-labelledby="faq-t4" hidden>
-              <p>Hakim Learning Center <strong>bukan penyelenggara resmi</strong> ujian DELF/DALF maupun Goethe-Zertifikat. Kelas kami fokus mempersiapkan kemampuan dan latihan menuju ujian resmi tersebut.</p>
+              <p>Bisa. Selain Bahasa Prancis dan Jerman, Hakim Learning Center juga menyediakan Bahasa Spanyol khusus melalui program <strong>Private French/German/Spanish Online &amp; Offline</strong>. Mode dan jadwalnya bisa disesuaikan lewat admin.</p>
             </div>
           </div>
 
@@ -3436,7 +3467,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-p5" role="region" aria-labelledby="faq-t5" hidden>
-              <p>Untuk kelas online, jam belajar fleksibel menyesuaikan jadwal siswa dan pengajar. Untuk offline Kediri, jadwal disepakati bersama saat pendaftaran lewat admin.</p>
+              <p>Untuk kelas online, jam belajar fleksibel menyesuaikan jadwal siswa dan pengajar. Untuk offline di Pare, Kediri, jadwal disepakati bersama saat pendaftaran lewat admin.</p>
             </div>
           </div>
 
@@ -3446,7 +3477,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-p6" role="region" aria-labelledby="faq-t6" hidden>
-              <p>Rincian biaya dan metode pembayaran dikonfirmasi langsung oleh admin WhatsApp sesuai bahasa, paket, dan mode belajar yang kamu pilih.</p>
+              <p>Rincian biaya dan metode pembayaran dikonfirmasi langsung oleh admin WhatsApp sesuai bahasa, program, dan mode belajar yang kamu pilih.</p>
             </div>
           </div>
         </div>
@@ -3481,6 +3512,7 @@
               <select id="f-bahasa" name="bahasa">
                 <option value="Bahasa Prancis">Bahasa Prancis</option>
                 <option value="Bahasa Jerman">Bahasa Jerman</option>
+                <option value="Bahasa Spanyol (kelas private)">Bahasa Spanyol (kelas private)</option>
                 <option value="Masih bingung (mau konsultasi)">Masih bingung — mau konsultasi</option>
               </select>
             </div>
@@ -3488,11 +3520,10 @@
             <div class="field">
               <label for="f-level">Level saat ini</label>
               <select id="f-level" name="level">
-                <option value="Mulai dari nol">Mulai dari nol</option>
-                <option value="A1">Sudah dasar (A1)</option>
-                <option value="A2">Dasar lanjutan (A2)</option>
-                <option value="B1">Menengah (B1)</option>
-                <option value="Belum yakin">Belum yakin levelnya</option>
+                <option value="Belum tahu / Nol">Belum tahu / Nol</option>
+                <option value="A1">A1 (Dasar)</option>
+                <option value="A2">A2 (Dasar lanjutan)</option>
+                <option value="B1">B1 (Mandiri awal)</option>
               </select>
             </div>
 
@@ -3500,7 +3531,7 @@
               <label for="f-mode">Mode belajar</label>
               <select id="f-mode" name="mode">
                 <option value="Online (jam fleksibel)">Online — jam fleksibel</option>
-                <option value="Offline (Kota Kediri)">Offline — Kota Kediri</option>
+                <option value="Offline (Pare, Kediri)">Offline — Pare, Kediri</option>
                 <option value="Masih mempertimbangkan">Masih mempertimbangkan</option>
               </select>
             </div>
@@ -3508,11 +3539,10 @@
             <div class="field field--full">
               <label for="f-tujuan">Tujuan utama belajar</label>
               <select id="f-tujuan" name="tujuan">
-                <option value="Studi lanjut">Studi lanjut</option>
-                <option value="Kerja">Persiapan kerja</option>
+                <option value="Persiapan studi/kerja/traveling">Persiapan studi/kerja/traveling</option>
                 <option value="Ausbildung / Au Pair / FSJ (Jerman)">Ausbildung / Au Pair / FSJ (Jerman)</option>
-                <option value="Persiapan arah DELF/DALF atau Goethe-Zertifikat">Persiapan arah DELF/DALF atau Goethe-Zertifikat</option>
-                <option value="Budaya & traveling">Budaya &amp; traveling</option>
+                <option value="Meningkatkan kemampuan A1–B1">Meningkatkan kemampuan A1–B1</option>
+                <option value="Budaya & hobi">Budaya &amp; hobi</option>
                 <option value="Lainnya">Lainnya</option>
               </select>
             </div>
@@ -3541,10 +3571,13 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-brand-name" data-brand-name>Hakim Learning Center</p>
+          <div class="footer-brand">
+            <img class="footer-logo" src="logo.webp" alt="Logo Hakim Learning Center Pare–Kediri" width="512" height="507" loading="lazy" decoding="async" />
+            <p class="footer-brand-name" data-brand-name>Hakim Learning Center</p>
+          </div>
           <p class="footer-desc">
-            Kursus Bahasa Prancis &amp; Jerman level A1–B2.<br/>
-            Mode belajar: <strong>Online (jam fleksibel)</strong> &middot; <strong>Offline tatap muka di Kota Kediri</strong>.
+            Kursus Bahasa Prancis &amp; Jerman level A1–B1 (serta Spanyol khusus kelas private).<br/>
+            Mode belajar: <strong>Online (jam fleksibel)</strong> &middot; <strong>Offline tatap muka di Pare, Kediri</strong>.
           </p>
         </div>
 
@@ -3552,14 +3585,14 @@
           <li><a href="#jalur">Jalur</a></li>
           <li><a href="#level">Level</a></li>
           <li><a href="#mode-belajar">Mode</a></li>
-          <li><a href="#paket">Paket</a></li>
+          <li><a href="#paket">Program</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#daftar">Daftar</a></li>
         </ul>
       </div>
 
       <div class="footer-bottom">
-        <span>Catatan: persiapan arah DELF/DALF &amp; Goethe-Zertifikat, bukan penyelenggara resmi ujian.</span>
+        <span>Fokus pembelajaran kemampuan Bahasa Prancis &amp; Jerman level A1–B1 secara bertahap.</span>
         <span>&copy; <span id="yearNow">2026</span> <span data-brand-name>Hakim Learning Center</span>. Seluruh hak dilindungi.</span>
       </div>
     </div>
@@ -3574,7 +3607,7 @@
       WhatsApp
     </a>
     <a class="btn btn-gold" href="#paket">
-      Lihat Paket
+      Lihat Program
     </a>
   </div>
 
@@ -3586,22 +3619,22 @@
          KONFIGURASI UTAMA — UBAH DI SATU TEMPAT INI SAJA
          ========================================================== */
       const CONFIG = {
-        // Nomor WhatsApp admin Hakim Learning Center (+62 856-4929-0426)
-        whatsappNumber: "6285649290426",
+        // Nomor WhatsApp admin Hakim Learning Center (+62 823-3265-7247)
+        whatsappNumber: "6282332657247",
 
         // GANTI: nama brand yang tampil di seluruh halaman
         brandName: "Hakim Learning Center",
 
-        // GANTI: template pesan WhatsApp otomatis per tombol
+        // Template pesan WhatsApp otomatis per tombol (program katalog, level A1–B1, Pare–Kediri)
         messages: {
-          general: "Halo admin Hakim Learning Center, saya ingin tanya informasi kursus Bahasa Prancis / Jerman (online fleksibel / offline Kediri).",
-          prancis: "Halo admin Hakim Learning Center, saya tertarik Jalur Bahasa Prancis (A1–B2 / arah DELF/DALF). Bisa info jadwal dan biayanya?",
-          jerman: "Halo admin Hakim Learning Center, saya tertarik Jalur Bahasa Jerman (A1–B2 / Ausbildung / Au Pair / FSJ / arah Goethe). Bisa info jadwal dan biayanya?",
-          online: "Halo admin Hakim Learning Center, saya tertarik kelas ONLINE dengan jam fleksibel. Bisa info ketersediaan jadwal dan biayanya?",
-          offlineKediri: "Halo admin Hakim Learning Center, saya tertarik kelas OFFLINE tatap muka di Kota Kediri. Bisa info lokasi, jadwal, dan biayanya?",
-          paketReguler: "Halo admin Hakim Learning Center, saya ingin tanya detail dan biaya Paket Reguler.",
-          paketIntensif: "Halo admin Hakim Learning Center, saya ingin tanya detail dan biaya Paket Intensif.",
-          paketPrivate: "Halo admin Hakim Learning Center, saya ingin tanya detail dan biaya Paket Private."
+          general: "Halo admin Hakim Learning Center Pare–Kediri, saya ingin tanya informasi kursus Bahasa Prancis / Jerman (A1–B1, online fleksibel / offline di Pare).",
+          prancis: "Halo admin Hakim Learning Center Pare–Kediri, saya tertarik Jalur Bahasa Prancis (A1–B1). Bisa info jadwal dan biayanya?",
+          jerman: "Halo admin Hakim Learning Center Pare–Kediri, saya tertarik Jalur Bahasa Jerman (A1–B1 / Ausbildung / Au Pair / FSJ). Bisa info jadwal dan biayanya?",
+          online: "Halo admin Hakim Learning Center Pare–Kediri, saya tertarik kelas ONLINE dengan jam fleksibel. Bisa info ketersediaan jadwal dan biayanya?",
+          offlinePare: "Halo admin Hakim Learning Center Pare–Kediri, saya tertarik kelas OFFLINE tatap muka di Pare, Kediri. Bisa info lokasi, jadwal, dan biayanya?",
+          frenchIntensive: "Halo admin Hakim Learning Center Pare–Kediri, saya ingin tanya detail, jadwal, dan biaya program FRENCH Course Intensive (Bahasa Prancis A1–B1).",
+          privateCatalog: "Halo admin Hakim Learning Center Pare–Kediri, saya ingin tanya detail, jadwal, dan biaya program Private French/German/Spanish Online & Offline (online fleksibel / offline di Pare).",
+          konsultasi: "Halo admin Hakim Learning Center Pare–Kediri, saya ingin konsultasi program yang cocok (FRENCH Course Intensive atau Private French/German/Spanish Online & Offline)."
         }
       };
 
@@ -3758,8 +3791,8 @@
           }
 
           var message = [
-            "Halo admin " + CONFIG.brandName + ",",
-            "Saya ingin tanya informasi kursus bahasa:",
+            "Halo admin " + CONFIG.brandName + " Pare–Kediri,",
+            "Saya ingin tanya informasi kursus bahasa (A1–B1):",
             "- Nama: " + nama,
             "- Bahasa: " + bahasa,
             "- Level saat ini: " + level,
