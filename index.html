@@ -2362,60 +2362,6 @@
       line-height: 1.5;
     }
 
-    .form-ig-row {
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .form-ig-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      max-width: 100%;
-      padding: 6px 10px;
-      border-radius: 10px;
-      color: var(--ink-muted);
-      font-size: 0.875rem;
-      font-weight: 500;
-      line-height: 1.45;
-      text-align: center;
-      text-decoration: none;
-      transition: color 0.16s ease;
-    }
-
-    .form-ig-icon {
-      display: inline-block;
-      width: 15px;
-      height: 15px;
-      vertical-align: -0.18em;
-      margin-right: 6px;
-    }
-
-    .form-ig-text {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(69, 80, 102, 0.4);
-    }
-
-    .form-ig-text strong {
-      font-weight: 700;
-      color: var(--paris-900);
-    }
-
-    .form-ig-link:hover,
-    .form-ig-link:hover .form-ig-text strong {
-      color: var(--paris-700);
-    }
-
-    .form-ig-link:hover .form-ig-text {
-      text-decoration-color: currentColor;
-    }
-
-    .form-ig-link:focus-visible {
-      outline-color: var(--paris-700);
-    }
-
     /* ============================================================
        FOOTER
        ============================================================ */
@@ -2723,6 +2669,101 @@
       }
       .dest-art {
         height: 175px;
+      }
+    }
+
+    /* ============================================================
+       MOBILE CAROUSEL (<768px) — Jalur, Program, Testimoni
+       ============================================================ */
+    .carousel-dots {
+      display: none;
+    }
+
+    @media (max-width: 767.98px) {
+      .tracks-grid,
+      .pkg-grid,
+      .testi-grid {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 14px;
+        margin-inline: -18px;
+        padding: 6px 18px 20px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 18px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .tracks-grid::-webkit-scrollbar,
+      .pkg-grid::-webkit-scrollbar,
+      .testi-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tracks-grid > .dest-card,
+      .pkg-grid > .ticket-card,
+      .testi-grid > .testi-postcard {
+        flex: 0 0 85%;
+        min-width: 0;
+        scroll-snap-align: start;
+      }
+
+      /* Pastikan kartu peek berikutnya langsung tampak tanpa tertahan reveal */
+      .js-ready .tracks-grid > .reveal,
+      .js-ready .pkg-grid > .reveal,
+      .js-ready .testi-grid > .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .carousel-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        margin-top: 2px;
+      }
+
+      .carousel-dot {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        min-width: 28px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .carousel-dot::before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(250, 245, 235, 0.3);
+        box-shadow: inset 0 0 0 1px rgba(250, 245, 235, 0.14);
+        transition: width 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+      }
+
+      .carousel-dot.is-active,
+      .carousel-dot[aria-current="true"] {
+        min-width: 36px;
+      }
+
+      .carousel-dot.is-active::before,
+      .carousel-dot[aria-current="true"]::before {
+        width: 24px;
+        background: linear-gradient(90deg, var(--berlin-gold) 0%, var(--berlin-gold-bright) 100%);
+        box-shadow: 0 0 0 1.5px var(--paris-950), 0 0 0 2.5px rgba(252, 211, 77, 0.55);
       }
     }
 
@@ -3388,6 +3429,11 @@
             </div>
           </article>
         </div>
+        <div class="carousel-dots" role="group" aria-label="Navigasi kartu jalur bahasa" data-carousel-dots=".tracks-grid">
+          <button class="carousel-dot is-active" type="button" aria-label="Ke kartu 1" aria-current="true"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 2"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 3"></button>
+        </div>
       </div>
     </section>
 
@@ -3864,6 +3910,11 @@
             </div>
           </article>
         </div>
+        <div class="carousel-dots" role="group" aria-label="Navigasi kartu program kelas" data-carousel-dots=".pkg-grid">
+          <button class="carousel-dot is-active" type="button" aria-label="Ke kartu 1" aria-current="true"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 2"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 3"></button>
+        </div>
       </div>
     </section>
 
@@ -4017,6 +4068,14 @@
             </div>
           </article>
         </div>
+        <div class="carousel-dots" role="group" aria-label="Navigasi kartu ulasan Google" data-carousel-dots=".testi-grid">
+          <button class="carousel-dot is-active" type="button" aria-label="Ke kartu 1" aria-current="true"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 2"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 3"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 4"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 5"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 6"></button>
+        </div>
       </div>
     </section>
 
@@ -4165,11 +4224,6 @@
                 </svg>
                 Kirim ke WhatsApp Admin
               </button>
-              <div class="form-ig-row">
-                <a class="form-ig-link" href="https://www.instagram.com/hakimlcpare" target="_blank" rel="noopener noreferrer">
-                  <span><svg class="form-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg><span class="form-ig-text">Lihat kegiatan kelas di Instagram <strong>@hakimlcpare</strong></span></span>
-                </a>
-              </div>
             </div>
           </form>
         </div>
@@ -4444,6 +4498,84 @@
           observer.observe(el);
         });
       }
+
+      /* 9. Carousel dot indicator khusus mobile (<768px) */
+      document.querySelectorAll("[data-carousel-dots]").forEach(function (dotsWrap) {
+        var selector = dotsWrap.getAttribute("data-carousel-dots");
+        var track = selector ? document.querySelector(selector) : null;
+        if (!track) return;
+
+        var cards = Array.prototype.slice.call(track.children);
+        var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll(".carousel-dot"));
+        if (!cards.length || !dots.length) return;
+
+        var ticking = false;
+
+        function getStepWidth() {
+          var cardWidth = cards[0].getBoundingClientRect().width;
+          var styles = window.getComputedStyle(track);
+          var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+          return cardWidth + gap;
+        }
+
+        function setActiveDot(activeIdx) {
+          dots.forEach(function (dot, i) {
+            var isActive = i === activeIdx;
+            dot.classList.toggle("is-active", isActive);
+            if (isActive) {
+              dot.setAttribute("aria-current", "true");
+            } else {
+              dot.removeAttribute("aria-current");
+            }
+          });
+        }
+
+        function updateActiveDot() {
+          var maxScroll = track.scrollWidth - track.clientWidth;
+          if (maxScroll <= 0) {
+            setActiveDot(0);
+            return;
+          }
+          if (track.scrollLeft >= maxScroll - 4) {
+            setActiveDot(dots.length - 1);
+            return;
+          }
+          var step = getStepWidth();
+          if (step <= 0) return;
+          var idx = Math.round(track.scrollLeft / step);
+          if (idx < 0) idx = 0;
+          if (idx > dots.length - 1) idx = dots.length - 1;
+          setActiveDot(idx);
+        }
+
+        function onScrollOrResize() {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            updateActiveDot();
+          });
+        }
+
+        dots.forEach(function (dot, idx) {
+          dot.addEventListener("click", function () {
+            var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            var targetLeft = idx === dots.length - 1 ? maxScroll : Math.min(maxScroll, idx * getStepWidth());
+            if (typeof track.scrollTo === "function") {
+              track.scrollTo({
+                left: targetLeft,
+                behavior: reducedMotion ? "auto" : "smooth"
+              });
+            } else {
+              track.scrollLeft = targetLeft;
+            }
+          });
+        });
+
+        track.addEventListener("scroll", onScrollOrResize, { passive: true });
+        window.addEventListener("resize", onScrollOrResize, { passive: true });
+        updateActiveDot();
+      });
     })();
   </script>
 </body>
