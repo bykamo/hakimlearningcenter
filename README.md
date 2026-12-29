@@ -38,6 +38,6 @@ Situs statis resmi **Hakim Learning Center** — kursus Bahasa Prancis, Jerman, 
 
 - **Level & bahasa:** Bahasa Prancis (FR), Bahasa Jerman (DE), dan Bahasa Spanyol (ES) level **A1–B1** secara bertahap dari dasar.
 - **Mode belajar:** Kelas **online** dengan jam fleksibel untuk peserta dari seluruh Indonesia, serta kelas **offline** tatap muka di **Pare** (Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur).
-- **Jam layanan (profil Google):** Senin–Jumat 07.00–17.00, Sabtu 08.00–12.00, Minggu tutup.
+- **Jam layanan (profil Google):** Senin–Jumat 07.00–17.00 WIB, Sabtu 08.00–12.00 WIB, Minggu tutup.
 - **Biaya, jadwal & pendaftaran:** Harga tidak dipublikasikan di situs. Semua konfirmasi biaya, durasi, jadwal terbaru, dan metode pembayaran dilakukan langsung melalui **WhatsApp admin** (`+62 823-3265-7247`).
 - **Pengelolaan aset:** File `CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt`, `404.html`, gambar dan ikon berada di `assets/`.

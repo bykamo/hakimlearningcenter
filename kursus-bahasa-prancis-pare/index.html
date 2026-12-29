@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kursus Bahasa Prancis di Pare A1–B1 | Hakim LC</title>
-  <meta name="description" content="Kursus Bahasa Prancis di Pare level A1–B1 di Hakim Learning Center. Program FRENCH Course Intensive &amp; Private, online fleksibel atau offline Jl. Krakatau No. 62, Tulungrejo, Pare." />
+  <meta name="description" content="Kursus Bahasa Prancis di Pare A1–B1 di Hakim Learning Center. Program FRENCH Course Intensive &amp; Private, online fleksibel atau offline tatap muka." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Hakim Learning Center" />
@@ -90,7 +90,7 @@
           "name": "Kelas Bahasa Prancis tersedia online atau offline di Pare?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tersedia keduanya: kelas online dengan jam fleksibel untuk peserta dari seluruh Indonesia, dan kelas offline tatap muka di Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur. Jam layanan sesuai profil Google: Senin–Jumat 07.00–17.00, Sabtu 08.00–12.00, Minggu tutup."
+            "text": "Tersedia keduanya: kelas online dengan jam fleksibel untuk peserta dari seluruh Indonesia, dan kelas offline tatap muka di Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur (lihat Google Maps). Jam layanan sesuai profil Google: Senin–Jumat 07.00–17.00 WIB, Sabtu 08.00–12.00 WIB, Minggu tutup."
           }
         },
         {
@@ -267,6 +267,18 @@
     a { color: inherit; }
     button { font-family: inherit; cursor: pointer; }
     :focus-visible { outline: 3px solid var(--berlin-gold-bright); outline-offset: 3px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .skip-link {
       position: absolute;
@@ -519,35 +531,6 @@
       flex-shrink: 0;
     }
 
-    .header-wa {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      min-width: 44px;
-      padding: 0 11px;
-      border-radius: 9999px;
-      background: var(--wa);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.875rem;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(26, 135, 84, 0.34);
-      transition: background-color 0.16s ease, transform 0.16s ease;
-    }
-    .header-wa:hover {
-      background: var(--wa-hover);
-      transform: translateY(-1px);
-    }
-    .header-wa svg {
-      width: 19px;
-      height: 19px;
-    }
-    .header-wa-label {
-      display: none;
-    }
-
     .menu-toggle {
       display: inline-flex;
       align-items: center;
@@ -647,34 +630,181 @@
     .hero-scene-wrap {
       position: relative;
       width: 100%;
-      height: 220px;
+      height: 172px;
       overflow: hidden;
     }
 
-    .hero-scene {
+    .hero-triptych {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-panel {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-panel--fr {
+      background: linear-gradient(180deg, #0E1E3F 0%, #1E3F7A 55%, #C84654 100%);
+      border-right: 2px dashed rgba(253, 249, 241, 0.78);
+    }
+    .hero-panel--fr::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3.89%;
+      height: 20%;
+      background: #0E1C38;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    .hero-panel--fr::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.89%;
+      background: linear-gradient(90deg, #2C5399 0 50%, #C83440 50% 100%);
+      pointer-events: none;
+    }
+
+    .hero-panel--de {
+      background: linear-gradient(180deg, #14171D 0%, #32353E 52%, #D99824 100%);
+      border-right: 2px dashed rgba(253, 249, 241, 0.78);
+    }
+    .hero-panel--de::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3.89%;
+      height: 20%;
+      background: #111317;
+      opacity: 0.94;
+      pointer-events: none;
+    }
+    .hero-panel--de::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.89%;
+      background: linear-gradient(90deg, #111317 0 50%, #E2A832 50% 100%);
+      pointer-events: none;
+    }
+
+    .hero-panel--es {
+      background: linear-gradient(180deg, #330E0C 0%, #9A2B18 52%, #F0A526 100%);
+    }
+    .hero-panel--es::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3.89%;
+      height: 20%;
+      background: #210908;
+      opacity: 0.94;
+      pointer-events: none;
+    }
+    .hero-panel--es::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.89%;
+      background: #AA151B;
+      pointer-events: none;
+    }
+
+    .hero-panel-svg {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    /* Divider glow between Paris & Berlin */
+    .hero-panel-veil {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    body.theme-fr .hero-panel--de .hero-panel-veil,
+    body.theme-fr .hero-panel--es .hero-panel-veil {
+      display: block;
+      background: #0C1830;
+      opacity: 0.30;
+    }
+    body.theme-de .hero-panel--fr .hero-panel-veil,
+    body.theme-de .hero-panel--es .hero-panel-veil {
+      display: block;
+      background: #111317;
+      opacity: 0.32;
+    }
+    body.theme-es .hero-panel--fr .hero-panel-veil,
+    body.theme-es .hero-panel--de .hero-panel-veil {
+      display: block;
+      background: #2A0B0A;
+      opacity: 0.32;
+    }
+
+    .hero-route-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-plane-html {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      width: 44px;
+      height: 23px;
+      transform: translate(-50%, -50%) rotate(-1deg);
+      transform-origin: center center;
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform, left, top, opacity;
+    }
+    .hero-plane-html svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Divider glow at bottom of hero scene */
     .hero-scene-wrap::after {
       content: "";
       position: absolute;
       inset: 0;
+      z-index: 2;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(12, 24, 48, 0) 68%, rgba(12, 24, 48, 0.55) 100%);
+      background: linear-gradient(180deg, rgba(12, 24, 48, 0) 70%, rgba(12, 24, 48, 0.45) 100%);
     }
 
     /* Floating speech bubbles inside hero scene */
     .scene-bubble {
       position: absolute;
-      z-index: 3;
-      padding: 6px 11px;
+      z-index: 4;
+      padding: 4px 9px;
       border-radius: 14px;
       font-weight: 800;
-      font-size: 0.8125rem;
-      line-height: 1.2;
+      font-size: 0.72rem;
+      line-height: 1.15;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
       animation: floatBubble 4.2s ease-in-out infinite;
     }
@@ -689,8 +819,8 @@
     }
 
     .scene-bubble--fr1 {
-      top: 16px;
-      left: 10px;
+      top: 8px;
+      left: 8px;
       background: var(--paper-50);
       color: var(--paris-900);
       border: 2px solid var(--paris-red);
@@ -720,7 +850,7 @@
     }
 
     .scene-bubble--de1 {
-      top: 14px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--berlin-gold);
@@ -756,8 +886,8 @@
     }
 
     .scene-bubble--es1 {
-      top: 16px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       background: var(--madrid-cream);
       color: var(--madrid-900);
       border: 2px solid var(--madrid-terracotta);
@@ -787,25 +917,7 @@
       border-bottom: 2px solid var(--madrid-gold);
     }
 
-    /* Animated route plane across hero scene (exact curve match) */
-    .hero-plane {
-      display: none;
-    }
-
-    @supports (offset-path: path("M 0 0 L 10 10")) {
-      .hero-plane {
-        display: block;
-        offset-path: path("M 75 215 Q 450 52 825 205");
-        offset-rotate: auto;
-        offset-distance: 50%;
-        animation: flyCurve 9s ease-in-out infinite;
-      }
-    }
-
-    @keyframes flyCurve {
-      0% { offset-distance: 2%; }
-      100% { offset-distance: 98%; }
-    }
+    /* Route plane is rendered via .hero-plane-html and animated cleanly along curve */
 
     @keyframes floatBubble {
       0%, 100% { transform: translateY(0); }
@@ -821,7 +933,7 @@
     .hero-card-wrap {
       position: relative;
       z-index: 5;
-      margin-top: -36px;
+      margin-top: -20px;
     }
 
     .hero-postcard {
@@ -939,7 +1051,7 @@
     }
 
     .stamp-box-inner {
-      background: linear-gradient(135deg, var(--paris-800) 0%, var(--logo-blue) 52%, var(--berlin-gold) 100%);
+      background: linear-gradient(135deg, var(--paris-800) 0%, var(--logo-blue) 55%, #9A6600 100%);
       color: #FFFFFF;
       padding: 7px 6px;
       font-family: var(--font-mono);
@@ -951,7 +1063,10 @@
     }
 
     .postmark-ring {
-      display: inline-block;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
       max-width: 100%;
       border: 2px solid rgba(13, 108, 224, 0.5);
       border-radius: 999px;
@@ -961,11 +1076,16 @@
       font-weight: 700;
       line-height: 1.3;
       text-align: center;
-      text-wrap: balance;
       color: var(--paris-900);
       letter-spacing: 0.03em;
       background: rgba(255, 255, 255, 0.68);
       transform: rotate(-1.2deg);
+    }
+    .pm-seg {
+      white-space: nowrap;
+    }
+    .pm-sep {
+      display: none;
     }
 
     .hero-title {
@@ -1020,13 +1140,19 @@
     .hero-route-plane {
       position: absolute;
       top: 50%;
-      transform: translateY(-54%);
-      line-height: 1;
-      display: block;
+      transform: translateY(-50%) rotate(90deg);
+      line-height: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       left: 0;
       color: var(--paris-900);
-      font-size: 1rem;
       animation: slideRoute 5.5s ease-in-out infinite alternate;
+    }
+    .hero-route-plane svg {
+      width: 16px;
+      height: 16px;
+      display: block;
     }
 
     @keyframes slideRoute {
@@ -1262,6 +1388,12 @@
     }
     body.theme-de .programs-section {
       background: radial-gradient(circle at 86% 18%, rgba(234, 179, 28, 0.16), transparent 40%), var(--berlin-900);
+    }
+    body.theme-de .stamp-box-inner {
+      background: linear-gradient(135deg, #111317 0%, #3A3F4B 55%, #8A5B00 100%);
+    }
+    body.theme-es .stamp-box-inner {
+      background: linear-gradient(135deg, #4A1412 0%, #A83217 55%, #8F4F06 100%);
     }
     body.theme-es .programs-section {
       background: radial-gradient(circle at 84% 18%, rgba(242, 183, 5, 0.18), transparent 40%), var(--madrid-900);
@@ -1568,7 +1700,7 @@
       background: repeating-linear-gradient(-45deg, #AA151B 0 12px, #F1BF00 12px 28px, #AA151B 28px 40px);
     }
     .testi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
-    .testi-stars { color: #B47400; font-size: 1.0625rem; letter-spacing: 0.08em; line-height: 1; }
+    .testi-stars { color: #8C5800; font-size: 1.0625rem; letter-spacing: 0.08em; line-height: 1; }
     .testi-label {
       display: inline-block;
       background: #EBF3FF;
@@ -1802,32 +1934,34 @@
       .brand-logo { height: 46px; }
       .brand-name { font-size: 1.02rem; white-space: nowrap; }
       .brand-sub { font-size: 0.72rem; letter-spacing: 0.02em; }
-      .header-wa { min-height: 46px; padding: 0 16px; }
-      .header-wa-label { display: inline; }
       .menu-toggle { width: 46px; height: 46px; }
       .floating-wa {
         right: calc(22px + env(safe-area-inset-right));
         bottom: calc(22px + env(safe-area-inset-bottom));
       }
-      .hero-scene-wrap { height: 290px; }
-      .scene-bubble { font-size: 0.9375rem; padding: 8px 14px; }
-      .scene-bubble--fr1 { left: 24px; top: 22px; }
-      .scene-bubble--fr2 { display: inline-block; left: 14%; top: 88px; font-size: 0.875rem; }
-      .scene-bubble--de1 { left: 50%; top: 22px; }
-      .scene-bubble--de2 { display: inline-block; left: 53%; top: 88px; font-size: 0.875rem; }
-      .scene-bubble--es1 { right: 24px; top: 22px; }
-      .scene-bubble--es2 { display: inline-block; right: 14%; top: 88px; font-size: 0.875rem; }
+      .hero-scene-wrap { height: 248px; }
+      .hero-card-wrap { margin-top: -32px; }
+      .hero-plane-html { width: 48px; height: 25px; }
+      .scene-bubble { font-size: 0.875rem; padding: 6px 12px; }
+      .scene-bubble--fr1 { left: 16px; top: 14px; }
+      .scene-bubble--fr2 { display: none; }
+      .scene-bubble--de1 { left: 50%; top: 14px; }
+      .scene-bubble--de2 { display: none; }
+      .scene-bubble--es1 { right: 16px; top: 14px; }
+      .scene-bubble--es2 { display: none; }
       .postcard-top-row { margin-top: 8px; }
       .mode-badge { display: inline-flex; }
       .postmark-ring {
         display: inline-flex;
+        flex-direction: row;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        line-height: 1.6;
+        gap: 2px 6px;
+        padding: 4px 12px;
+        line-height: 1.5;
         text-align: left;
-        text-wrap: wrap;
       }
+      .pm-sep { display: inline; }
       .hero-logo-stamp { width: 94px; height: 94px; padding: 5px; }
       .stamp-box { display: block; }
       .hero-postcard { padding: 32px 32px 28px; }
@@ -1840,12 +1974,18 @@
       .brand-name { font-size: 0.9rem; }
       .brand-sub { font-size: 0.67rem; }
       .desktop-nav a { padding: 0 7px; font-size: 0.84rem; }
-      .header-wa { padding: 0 12px; font-size: 0.84rem; }
       .menu-toggle, .mobile-drawer { display: none !important; }
-      .desktop-nav { display: flex; }
+      .header-inner { padding-inline: 14px 12px; }
+      .desktop-nav { display: flex; margin-left: auto; }
       .section-pad { padding-block: 68px; }
       .pkg-grid--2, .mode-grid, .testi-grid--2 { grid-template-columns: repeat(2, 1fr); }
       .pkg-grid--3 { grid-template-columns: repeat(2, 1fr); }
+      .pkg-grid--3 .ticket-card:nth-child(3):last-child {
+        grid-column: 1 / -1;
+        max-width: 520px;
+        width: 100%;
+        justify-self: center;
+      }
       .other-grid { grid-template-columns: repeat(3, 1fr); }
       .boarding-pass { grid-template-columns: 240px 1fr; }
       .bp-stub {
@@ -1870,25 +2010,29 @@
       .brand-sub { font-size: 0.72rem; }
       .desktop-nav { gap: 4px; }
       .desktop-nav a { padding: 0 14px; font-size: 0.9375rem; }
-      .header-wa { padding: 0 16px; font-size: 0.875rem; }
-      .hero-scene-wrap { height: 360px; }
-      .hero-card-wrap { margin-top: -78px; }
+      .header-inner { padding-inline: 16px 14px; }
+      .hero-scene-wrap { height: 315px; }
+      .hero-card-wrap { margin-top: -66px; }
+      .hero-plane-html { width: 52px; height: 27px; }
+      .scene-bubble--fr1 { left: 20px; top: 18px; font-size: 0.9rem; }
+      .scene-bubble--fr2 { display: inline-block; left: calc(33.33% - 88px); top: 18px; font-size: 0.8125rem; }
+      .scene-bubble--de1 { left: 50%; top: 16px; font-size: 0.9rem; }
+      .scene-bubble--de2 { display: inline-block; left: 35%; top: 18px; font-size: 0.8125rem; }
+      .scene-bubble--es1 { right: 20px; top: 18px; font-size: 0.9rem; }
+      .scene-bubble--es2 { display: inline-block; right: 20px; top: 72px; font-size: 0.8125rem; }
       .hero-postcard { max-width: 860px; margin-inline: auto; padding: 36px 40px 32px; }
       .pkg-grid--3 { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+      .pkg-grid--3 .ticket-card:nth-child(3):last-child {
+        grid-column: auto;
+        max-width: none;
+        justify-self: stretch;
+      }
       .pkg-grid--2 { align-items: stretch; }
       .site-footer { padding-block: 52px calc(92px + env(safe-area-inset-bottom)); }
       .footer-grid { grid-template-columns: 1.15fr 1.35fr 0.65fr; gap: 40px 48px; }
       .footer-nav-col { grid-column: auto; padding-top: 0; border-top: 0; }
       .footer-links { flex-direction: column; gap: 0; }
       .footer-links a { min-height: 40px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
     }
 
       /* ============================================================
@@ -1929,6 +2073,17 @@
         flex: 0 0 85%;
         min-width: 0;
         scroll-snap-align: start;
+      }
+
+      .testi-grid--1 {
+        display: block;
+        margin-inline: 0;
+        padding: 0;
+        overflow: visible;
+      }
+      .testi-grid--1 > .testi-postcard {
+        width: 100%;
+        flex: none;
       }
 
       /* Pastikan kartu peek berikutnya langsung tampak tanpa tertahan reveal */
@@ -1986,6 +2141,43 @@
       }
     }
 
+
+    @media (max-width: 479.98px) {
+      .floating-wa {
+        width: 52px;
+        height: 52px;
+        min-height: 52px;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+      }
+      .floating-wa span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .ticket-head {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .ticket-badge {
+        transform: none;
+      }
+    }
+
+    @media (min-width: 390px) and (max-width: 639.98px) {
+      .hero-scene-wrap {
+        height: 186px;
+      }
+    }
+
     /* Respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -2011,7 +2203,7 @@
         <img class="brand-logo" src="/assets/logo.webp" alt="Logo Hakim Learning Center Pare — kursus bahasa Prancis, Jerman, dan Spanyol" width="512" height="507" decoding="async" />
         <span class="brand-text">
           <span class="brand-name" data-brand-name>Hakim Learning Center</span>
-          <span class="brand-sub">Online &amp; Offline Courses</span>
+          <span class="brand-sub">Kursus Online &amp; Offline</span>
         </span>
       </a>
 
@@ -2051,219 +2243,218 @@
   <main id="konten-utama">
     <!-- 1. HERO: VISUAL BELAH TIGA PARIS–BERLIN–MADRID + KARTU POS -->
     <section class="hero" id="atas">
-      <div class="hero-scene-wrap">
+      <div class="hero-scene-wrap" role="img" aria-label="Ilustrasi belah tiga suasana kota Paris dengan Menara Eiffel ditonjolkan di kiri, bersama Berlin dengan Gerbang Brandenburg di tengah dan Madrid dengan Puerta de Alcalá di kanan">
         <!-- Floating speech bubbles -->
         <span class="scene-bubble scene-bubble--fr1" aria-hidden="true">Bonjour!</span>
         <span class="scene-bubble scene-bubble--fr2" aria-hidden="true">Merci</span>
-        <span class="scene-bubble scene-bubble--de1 scene-bubble--muted" aria-hidden="true">Guten Tag!</span>
-        <span class="scene-bubble scene-bubble--de2 scene-bubble--muted" aria-hidden="true">Danke</span>
-        <span class="scene-bubble scene-bubble--es1 scene-bubble--muted" aria-hidden="true">&iexcl;Hola!</span>
-        <span class="scene-bubble scene-bubble--es2 scene-bubble--muted" aria-hidden="true">Gracias</span>
+        <span class="scene-bubble scene-bubble--de1" aria-hidden="true">Guten Tag!</span>
+        <span class="scene-bubble scene-bubble--de2" aria-hidden="true">Danke</span>
+        <span class="scene-bubble scene-bubble--es1" aria-hidden="true">&iexcl;Hola!</span>
+        <span class="scene-bubble scene-bubble--es2" aria-hidden="true">Gracias</span>
 
-        <!-- Layered Colorful Triptych SVG: Paris (Left) | Berlin (Center) | Madrid (Right) -->
-        <svg class="hero-scene" viewBox="0 0 900 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustrasi belah tiga suasana kota Paris dengan Menara Eiffel ditonjolkan di kiri, bersama Berlin dengan Gerbang Brandenburg di tengah dan Madrid dengan Puerta de Alcalá di kanan">
-          <defs>
-            <linearGradient id="hp-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0E1E3F"/>
-              <stop offset="55%" stop-color="#1E3F7A"/>
-              <stop offset="100%" stop-color="#C84654"/>
-            </linearGradient>
-            <radialGradient id="hp-moon" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFF5D6"/>
-              <stop offset="100%" stop-color="#F7D08A" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="hb-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#14171D"/>
-              <stop offset="52%" stop-color="#32353E"/>
-              <stop offset="100%" stop-color="#D99824"/>
-            </linearGradient>
-            <radialGradient id="hb-sun" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFE69A"/>
-              <stop offset="55%" stop-color="#E2A832" stop-opacity="0.7"/>
-              <stop offset="100%" stop-color="#E2A832" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="hm-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#330E0C"/>
-              <stop offset="52%" stop-color="#9A2B18"/>
-              <stop offset="100%" stop-color="#F0A526"/>
-            </linearGradient>
-            <radialGradient id="hm-sun" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFF0A8"/>
-              <stop offset="55%" stop-color="#F2B705" stop-opacity="0.65"/>
-              <stop offset="100%" stop-color="#F2B705" stop-opacity="0"/>
-            </radialGradient>
-            <clipPath id="clip-paris">
-              <rect x="0" y="0" width="300" height="360"/>
-            </clipPath>
-            <clipPath id="clip-berlin">
-              <rect x="300" y="0" width="300" height="360"/>
-            </clipPath>
-            <clipPath id="clip-madrid">
-              <rect x="600" y="0" width="300" height="360"/>
-            </clipPath>
-          </defs>
-
-          <!-- ===== LEFT: PARIS (0–300) ===== -->
-          <g clip-path="url(#clip-paris)">
-            <rect x="0" y="0" width="300" height="360" fill="url(#hp-sky)"/>
-            <circle cx="76" cy="96" r="66" fill="url(#hp-moon)" opacity="0.45"/>
-            <circle cx="76" cy="96" r="24" fill="#FFF7E2"/>
-            <circle cx="84" cy="90" r="19" fill="#173264"/>
-            <circle cx="34" cy="48" r="2" fill="#FFF4D6"/>
-            <circle cx="142" cy="42" r="2" fill="#FFFFFF"/>
-            <circle cx="256" cy="56" r="2.2" fill="#FFE8AA"/>
-            <g fill="#F8E7EB" opacity="0.24">
-              <ellipse cx="92" cy="170" rx="68" ry="18"/>
-              <ellipse cx="250" cy="152" rx="56" ry="16"/>
-            </g>
-            <path d="M0 278 L0 240 L44 240 L44 226 L92 226 L92 250 L140 250 L140 236 L190 236 L190 258 L300 258 L300 360 L0 360 Z" fill="#1C3361" opacity="0.82"/>
-            <g fill="#0E1C38">
-              <rect x="0" y="274" width="76" height="86"/>
-              <polygon points="0,274 8,258 68,258 76,274"/>
-              <rect x="82" y="268" width="54" height="92"/>
-              <rect x="242" y="272" width="58" height="88"/>
-              <polygon points="242,272 250,256 294,256 300,272"/>
-            </g>
-            <g fill="#FFD578" opacity="0.88">
-              <rect x="14" y="290" width="9" height="13" rx="1"/>
-              <rect x="34" y="290" width="9" height="13" rx="1"/>
-              <rect x="54" y="290" width="9" height="13" rx="1"/>
-              <rect x="96" y="284" width="10" height="13" rx="1"/>
-              <rect x="258" y="286" width="10" height="13" rx="1"/>
-              <rect x="278" y="286" width="10" height="13" rx="1"/>
-            </g>
-            <!-- Eiffel Tower -->
-            <g>
-              <circle cx="204" cy="148" r="78" fill="#FF7A86" opacity="0.16"/>
-              <path d="M204 42 L210 118 L220 192 L238 256 L272 328 L244 328 Q204 266 164 328 L136 328 L170 256 L188 192 L198 118 Z" fill="#0B162E"/>
-              <path d="M204 46 L208 118 L218 192 L235 254 L264 322" fill="none" stroke="#F4C860" stroke-width="2.2" opacity="0.72"/>
-              <rect x="202" y="26" width="4" height="22" fill="#0B162E"/>
-              <circle cx="204" cy="24" r="3.8" fill="#FF6B78"/>
-              <rect x="178" y="192" width="52" height="8" rx="2" fill="#183261"/>
-              <rect x="158" y="252" width="92" height="10" rx="2" fill="#183261"/>
-              <rect x="180" y="195" width="48" height="2.8" fill="#FFD578" opacity="0.9"/>
-              <rect x="162" y="256" width="84" height="2.8" fill="#FFD578" opacity="0.9"/>
-              <path d="M170 328 Q204 270 238 328 Z" fill="#9E3B55" opacity="0.45"/>
-            </g>
-            <rect x="0" y="346" width="100" height="14" fill="#2C5399"/>
-            <rect x="100" y="346" width="100" height="14" fill="#FDF9F1"/>
-            <rect x="200" y="346" width="100" height="14" fill="#C83440"/>
-          </g>
-
-          <!-- ===== CENTER: BERLIN (300–600) ===== -->
-          <g clip-path="url(#clip-berlin)">
-            <rect x="300" y="0" width="300" height="360" fill="url(#hb-sky)"/>
-            <circle cx="496" cy="196" r="105" fill="url(#hb-sun)" opacity="0.58"/>
-            <circle cx="496" cy="196" r="40" fill="#FFE082"/>
-            <g fill="#FFE2A1" opacity="0.22">
-              <ellipse cx="375" cy="140" rx="68" ry="18"/>
-              <ellipse cx="556" cy="118" rx="58" ry="16"/>
-            </g>
-            <path d="M300 264 L334 264 L334 234 L388 234 L388 254 L440 254 L440 228 L492 228 L492 258 L600 258 L600 360 L300 360 Z" fill="#2A2D35" opacity="0.88"/>
-            <!-- Fernsehturm -->
-            <g>
-              <rect x="540" y="32" width="4" height="56" fill="#14161A"/>
-              <polygon points="532,118 552,118 559,328 525,328" fill="#16191F"/>
-              <circle cx="542" cy="118" r="24" fill="#1E222A" stroke="#F4C860" stroke-width="2.8"/>
-              <path d="M521 114 Q542 102 563 114" fill="none" stroke="#FFE69A" stroke-width="2.6"/>
-              <circle cx="542" cy="28" r="4" fill="#E2A832"/>
-            </g>
-            <!-- Brandenburg Gate -->
-            <g>
-              <rect x="336" y="224" width="166" height="12" fill="#121418"/>
-              <rect x="328" y="214" width="182" height="11" fill="#21252C"/>
-              <rect x="394" y="194" width="48" height="20" rx="5" fill="#121418"/>
-              <circle cx="418" cy="188" r="7.5" fill="#E2A832"/>
-              <rect x="402" y="182" width="32" height="3.5" rx="2" fill="#E2A832"/>
-              <rect x="346" y="236" width="11" height="96" fill="#121418"/>
-              <rect x="374" y="236" width="11" height="96" fill="#121418"/>
-              <rect x="402" y="236" width="11" height="96" fill="#121418"/>
-              <rect x="430" y="236" width="11" height="96" fill="#121418"/>
-              <rect x="458" y="236" width="11" height="96" fill="#121418"/>
-              <rect x="486" y="236" width="11" height="96" fill="#121418"/>
-              <rect x="357" y="258" width="17" height="74" fill="#F2B840" opacity="0.28"/>
-              <rect x="385" y="258" width="17" height="74" fill="#F2B840" opacity="0.34"/>
-              <rect x="413" y="258" width="17" height="74" fill="#F2B840" opacity="0.4"/>
-              <rect x="441" y="258" width="17" height="74" fill="#F2B840" opacity="0.34"/>
-              <rect x="469" y="258" width="17" height="74" fill="#F2B840" opacity="0.28"/>
-              <rect x="300" y="272" width="36" height="62" fill="#121418"/>
-              <rect x="500" y="272" width="24" height="62" fill="#121418"/>
-              <rect x="300" y="330" width="300" height="20" fill="#111317"/>
-            </g>
-            <g fill="#F4C860" opacity="0.82">
-              <rect x="568" y="278" width="9" height="13" rx="1"/>
-              <rect x="584" y="278" width="9" height="13" rx="1"/>
-              <rect x="568" y="302" width="9" height="13" rx="1"/>
-            </g>
-            <rect x="300" y="346" width="100" height="14" fill="#111317"/>
-            <rect x="400" y="346" width="100" height="14" fill="#C83440"/>
-            <rect x="500" y="346" width="100" height="14" fill="#E2A832"/>
-          </g>
-
-          <!-- ===== RIGHT: MADRID (600–900) ===== -->
-          <g clip-path="url(#clip-madrid)">
-            <rect x="600" y="0" width="300" height="360" fill="url(#hm-sky)"/>
-            <circle cx="716" cy="182" r="98" fill="url(#hm-sun)" opacity="0.58"/>
-            <circle cx="716" cy="182" r="38" fill="#FFE88A"/>
-            <g fill="#FFDFA0" opacity="0.22">
-              <ellipse cx="668" cy="134" rx="58" ry="16"/>
-              <ellipse cx="836" cy="112" rx="56" ry="15"/>
-            </g>
-            <g fill="none" stroke="#FFF2C2" stroke-width="2.2" stroke-linecap="round" opacity="0.72">
-              <path d="M642 106 Q648 100 654 106 Q660 100 666 106"/>
-              <path d="M786 88 Q792 82 798 88 Q804 82 810 88"/>
-            </g>
-            <path d="M600 264 L642 264 L642 240 L702 240 L702 256 L770 256 L770 232 L836 232 L836 248 L900 248 L900 360 L600 360 Z" fill="#4A1712" opacity="0.82"/>
-            <!-- Puerta de Alcalá -->
-            <g>
-              <rect x="618" y="218" width="164" height="114" fill="#2A0C0A"/>
-              <rect x="612" y="210" width="176" height="12" fill="#421512"/>
-              <polygon points="656,210 700,180 744,210" fill="#2A0C0A" stroke="#F2B705" stroke-width="2"/>
-              <rect x="626" y="200" width="14" height="10" fill="#2A0C0A"/>
-              <rect x="760" y="200" width="14" height="10" fill="#2A0C0A"/>
-              <circle cx="700" cy="175" r="5" fill="#F2B705"/>
-              <!-- Warm arches -->
-              <path d="M632 332 L632 276 Q643 262 654 276 L654 332 Z" fill="#F2B705" opacity="0.42"/>
-              <path d="M663 332 L663 264 Q676 248 689 264 L689 332 Z" fill="#F2B705" opacity="0.52"/>
-              <path d="M694 332 L694 258 Q700 248 706 258 L706 332 Z" fill="#2A0C0A"/>
-              <path d="M693 332 L693 260 Q700 248 707 260 L707 332 Z" fill="#FFE07A" opacity="0.55"/>
-              <path d="M711 332 L711 264 Q724 248 737 264 L737 332 Z" fill="#F2B705" opacity="0.52"/>
-              <path d="M746 332 L746 276 Q757 262 768 276 L768 332 Z" fill="#F2B705" opacity="0.42"/>
-            </g>
-            <!-- Edificio Metrópolis inspired dome on right -->
-            <g>
-              <rect x="798" y="230" width="66" height="106" fill="#260B09"/>
-              <path d="M804 230 Q831 174 858 230 Z" fill="#3B120F" stroke="#F2B705" stroke-width="2.2"/>
-              <rect x="829" y="160" width="4" height="18" fill="#F2B705"/>
-              <circle cx="831" cy="157" r="4.5" fill="#FFE07A"/>
-              <g fill="#FFE07A" opacity="0.82">
-                <rect x="812" y="246" width="9" height="13" rx="1"/>
-                <rect x="827" y="246" width="9" height="13" rx="1"/>
-                <rect x="842" y="246" width="9" height="13" rx="1"/>
-                <rect x="812" y="270" width="9" height="13" rx="1"/>
-                <rect x="842" y="270" width="9" height="13" rx="1"/>
+        <!-- Layered Colorful Triptych: Paris (Left) | Berlin (Center) | Madrid (Right) -->
+        <div class="hero-triptych" aria-hidden="true">
+          <!-- LEFT: PARIS -->
+          <div class="hero-panel hero-panel--fr">
+            <svg class="hero-panel-svg" viewBox="0 0 300 360" preserveAspectRatio="xMidYMax meet">
+              <defs>
+                <linearGradient id="hp-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0E1E3F"/>
+                  <stop offset="55%" stop-color="#1E3F7A"/>
+                  <stop offset="100%" stop-color="#C84654"/>
+                </linearGradient>
+                <radialGradient id="hp-moon" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF5D6"/>
+                  <stop offset="100%" stop-color="#F7D08A" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="300" height="360" fill="url(#hp-sky)"/>
+              <circle cx="76" cy="96" r="66" fill="url(#hp-moon)" opacity="0.45"/>
+              <circle cx="76" cy="96" r="24" fill="#FFF7E2"/>
+              <circle cx="84" cy="90" r="19" fill="#173264"/>
+              <circle cx="34" cy="48" r="2" fill="#FFF4D6"/>
+              <circle cx="142" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="256" cy="56" r="2.2" fill="#FFE8AA"/>
+              <g fill="#F8E7EB" opacity="0.24">
+                <ellipse cx="92" cy="170" rx="68" ry="18"/>
+                <ellipse cx="250" cy="152" rx="56" ry="16"/>
               </g>
-            </g>
-            <rect x="600" y="330" width="300" height="20" fill="#210908"/>
-            <!-- Spanish flag banner -->
-            <rect x="600" y="346" width="75" height="14" fill="#AA151B"/>
-            <rect x="675" y="346" width="150" height="14" fill="#F1BF00"/>
-            <rect x="825" y="346" width="75" height="14" fill="#AA151B"/>
-          </g>
+              <path d="M0 278 L0 240 L44 240 L44 226 L92 226 L92 250 L140 250 L140 236 L190 236 L190 258 L300 258 L300 360 L0 360 Z" fill="#1C3361" opacity="0.82"/>
+              <g fill="#0E1C38">
+                <rect x="0" y="274" width="76" height="86"/>
+                <polygon points="0,274 8,258 68,258 76,274"/>
+                <rect x="82" y="268" width="54" height="92"/>
+                <rect x="242" y="272" width="58" height="88"/>
+                <polygon points="242,272 250,256 294,256 300,272"/>
+              </g>
+              <g fill="#FFD578" opacity="0.88">
+                <rect x="14" y="290" width="9" height="13" rx="1"/>
+                <rect x="34" y="290" width="9" height="13" rx="1"/>
+                <rect x="54" y="290" width="9" height="13" rx="1"/>
+                <rect x="96" y="284" width="10" height="13" rx="1"/>
+                <rect x="258" y="286" width="10" height="13" rx="1"/>
+                <rect x="278" y="286" width="10" height="13" rx="1"/>
+              </g>
+              <!-- Eiffel Tower -->
+              <g>
+                <circle cx="204" cy="148" r="78" fill="#FF7A86" opacity="0.16"/>
+                <path d="M204 42 L210 118 L220 192 L238 256 L272 328 L244 328 Q204 266 164 328 L136 328 L170 256 L188 192 L198 118 Z" fill="#0B162E"/>
+                <path d="M204 46 L208 118 L218 192 L235 254 L264 322" fill="none" stroke="#F4C860" stroke-width="2.2" opacity="0.72"/>
+                <rect x="202" y="26" width="4" height="22" fill="#0B162E"/>
+                <circle cx="204" cy="24" r="3.8" fill="#FF6B78"/>
+                <rect x="178" y="192" width="52" height="8" rx="2" fill="#183261"/>
+                <rect x="158" y="252" width="92" height="10" rx="2" fill="#183261"/>
+                <rect x="180" y="195" width="48" height="2.8" fill="#FFD578" opacity="0.9"/>
+                <rect x="162" y="256" width="84" height="2.8" fill="#FFD578" opacity="0.9"/>
+                <path d="M170 328 Q204 270 238 328 Z" fill="#9E3B55" opacity="0.45"/>
+              </g>
+              <rect x="0" y="346" width="100" height="14" fill="#2C5399"/>
+              <rect x="100" y="346" width="100" height="14" fill="#FDF9F1"/>
+              <rect x="200" y="346" width="100" height="14" fill="#C83440"/>
+            </svg>
+            <div class="hero-panel-veil"></div>
+          </div>
 
-          <!-- Focus veil on secondary panels (all 3 cities remain visible) -->
-          <rect x="300" y="0" width="300" height="360" fill="#0C1830" opacity="0.30" aria-hidden="true"/>
-          <rect x="600" y="0" width="300" height="360" fill="#0C1830" opacity="0.30" aria-hidden="true"/>
+          <!-- CENTER: BERLIN -->
+          <div class="hero-panel hero-panel--de">
+            <svg class="hero-panel-svg" viewBox="300 0 300 360" preserveAspectRatio="xMidYMax meet">
+              <defs>
+                <linearGradient id="hb-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#14171D"/>
+                  <stop offset="52%" stop-color="#32353E"/>
+                  <stop offset="100%" stop-color="#D99824"/>
+                </linearGradient>
+                <radialGradient id="hb-sun" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFE69A"/>
+                  <stop offset="55%" stop-color="#E2A832" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#E2A832" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="300" y="0" width="300" height="360" fill="url(#hb-sky)"/>
+              <circle cx="496" cy="196" r="105" fill="url(#hb-sun)" opacity="0.58"/>
+              <circle cx="496" cy="196" r="40" fill="#FFE082"/>
+              <g fill="#FFE2A1" opacity="0.22">
+                <ellipse cx="375" cy="140" rx="68" ry="18"/>
+                <ellipse cx="556" cy="118" rx="58" ry="16"/>
+              </g>
+              <path d="M300 264 L334 264 L334 234 L388 234 L388 254 L440 254 L440 228 L492 228 L492 258 L600 258 L600 360 L300 360 Z" fill="#2A2D35" opacity="0.88"/>
+              <!-- Fernsehturm -->
+              <g>
+                <rect x="540" y="32" width="4" height="56" fill="#14161A"/>
+                <polygon points="532,118 552,118 559,328 525,328" fill="#16191F"/>
+                <circle cx="542" cy="118" r="24" fill="#1E222A" stroke="#F4C860" stroke-width="2.8"/>
+                <path d="M521 114 Q542 102 563 114" fill="none" stroke="#FFE69A" stroke-width="2.6"/>
+                <circle cx="542" cy="28" r="4" fill="#E2A832"/>
+              </g>
+              <!-- Brandenburg Gate -->
+              <g>
+                <rect x="336" y="224" width="166" height="12" fill="#121418"/>
+                <rect x="328" y="214" width="182" height="11" fill="#21252C"/>
+                <rect x="394" y="194" width="48" height="20" rx="5" fill="#121418"/>
+                <circle cx="418" cy="188" r="7.5" fill="#E2A832"/>
+                <rect x="402" y="182" width="32" height="3.5" rx="2" fill="#E2A832"/>
+                <rect x="346" y="236" width="11" height="96" fill="#121418"/>
+                <rect x="374" y="236" width="11" height="96" fill="#121418"/>
+                <rect x="402" y="236" width="11" height="96" fill="#121418"/>
+                <rect x="430" y="236" width="11" height="96" fill="#121418"/>
+                <rect x="458" y="236" width="11" height="96" fill="#121418"/>
+                <rect x="486" y="236" width="11" height="96" fill="#121418"/>
+                <rect x="357" y="258" width="17" height="74" fill="#F2B840" opacity="0.28"/>
+                <rect x="385" y="258" width="17" height="74" fill="#F2B840" opacity="0.34"/>
+                <rect x="413" y="258" width="17" height="74" fill="#F2B840" opacity="0.4"/>
+                <rect x="441" y="258" width="17" height="74" fill="#F2B840" opacity="0.34"/>
+                <rect x="469" y="258" width="17" height="74" fill="#F2B840" opacity="0.28"/>
+                <rect x="300" y="272" width="36" height="62" fill="#121418"/>
+                <rect x="500" y="272" width="24" height="62" fill="#121418"/>
+                <rect x="300" y="330" width="300" height="20" fill="#111317"/>
+              </g>
+              <g fill="#F4C860" opacity="0.82">
+                <rect x="568" y="278" width="9" height="13" rx="1"/>
+                <rect x="584" y="278" width="9" height="13" rx="1"/>
+                <rect x="568" y="302" width="9" height="13" rx="1"/>
+              </g>
+              <rect x="300" y="346" width="100" height="14" fill="#111317"/>
+              <rect x="400" y="346" width="100" height="14" fill="#C83440"/>
+              <rect x="500" y="346" width="100" height="14" fill="#E2A832"/>
+            </svg>
+            <div class="hero-panel-veil"></div>
+          </div>
 
-          <!-- Center split seams -->
-          <line x1="300" y1="0" x2="300" y2="360" stroke="#FDF9F1" stroke-width="2.8" stroke-dasharray="10 8" opacity="0.8"/>
-          <line x1="600" y1="0" x2="600" y2="360" stroke="#FDF9F1" stroke-width="2.8" stroke-dasharray="10 8" opacity="0.8"/>
+          <!-- RIGHT: MADRID -->
+          <div class="hero-panel hero-panel--es">
+            <svg class="hero-panel-svg" viewBox="600 0 300 360" preserveAspectRatio="xMidYMax meet">
+              <defs>
+                <linearGradient id="hm-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#330E0C"/>
+                  <stop offset="52%" stop-color="#9A2B18"/>
+                  <stop offset="100%" stop-color="#F0A526"/>
+                </linearGradient>
+                <radialGradient id="hm-sun" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF0A8"/>
+                  <stop offset="55%" stop-color="#F2B705" stop-opacity="0.65"/>
+                  <stop offset="100%" stop-color="#F2B705" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="600" y="0" width="300" height="360" fill="url(#hm-sky)"/>
+              <circle cx="716" cy="182" r="98" fill="url(#hm-sun)" opacity="0.58"/>
+              <circle cx="716" cy="182" r="38" fill="#FFE88A"/>
+              <g fill="#FFDFA0" opacity="0.22">
+                <ellipse cx="668" cy="134" rx="58" ry="16"/>
+                <ellipse cx="836" cy="112" rx="56" ry="15"/>
+              </g>
+              <g fill="none" stroke="#FFF2C2" stroke-width="2.2" stroke-linecap="round" opacity="0.72">
+                <path d="M642 106 Q648 100 654 106 Q660 100 666 106"/>
+                <path d="M786 88 Q792 82 798 88 Q804 82 810 88"/>
+              </g>
+              <path d="M600 264 L642 264 L642 240 L702 240 L702 256 L770 256 L770 232 L836 232 L836 248 L900 248 L900 360 L600 360 Z" fill="#4A1712" opacity="0.82"/>
+              <!-- Puerta de Alcalá -->
+              <g>
+                <rect x="618" y="218" width="164" height="114" fill="#2A0C0A"/>
+                <rect x="612" y="210" width="176" height="12" fill="#421512"/>
+                <polygon points="656,210 700,180 744,210" fill="#2A0C0A" stroke="#F2B705" stroke-width="2"/>
+                <rect x="626" y="200" width="14" height="10" fill="#2A0C0A"/>
+                <rect x="760" y="200" width="14" height="10" fill="#2A0C0A"/>
+                <circle cx="700" cy="175" r="5" fill="#F2B705"/>
+                <!-- Warm arches -->
+                <path d="M632 332 L632 276 Q643 262 654 276 L654 332 Z" fill="#F2B705" opacity="0.42"/>
+                <path d="M663 332 L663 264 Q676 248 689 264 L689 332 Z" fill="#F2B705" opacity="0.52"/>
+                <path d="M694 332 L694 258 Q700 248 706 258 L706 332 Z" fill="#2A0C0A"/>
+                <path d="M693 332 L693 260 Q700 248 707 260 L707 332 Z" fill="#FFE07A" opacity="0.55"/>
+                <path d="M711 332 L711 264 Q724 248 737 264 L737 332 Z" fill="#F2B705" opacity="0.52"/>
+                <path d="M746 332 L746 276 Q757 262 768 276 L768 332 Z" fill="#F2B705" opacity="0.42"/>
+              </g>
+              <!-- Edificio Metrópolis inspired dome on right -->
+              <g>
+                <rect x="798" y="230" width="66" height="106" fill="#260B09"/>
+                <path d="M804 230 Q831 174 858 230 Z" fill="#3B120F" stroke="#F2B705" stroke-width="2.2"/>
+                <rect x="829" y="160" width="4" height="18" fill="#F2B705"/>
+                <circle cx="831" cy="157" r="4.5" fill="#FFE07A"/>
+                <g fill="#FFE07A" opacity="0.82">
+                  <rect x="812" y="246" width="9" height="13" rx="1"/>
+                  <rect x="827" y="246" width="9" height="13" rx="1"/>
+                  <rect x="842" y="246" width="9" height="13" rx="1"/>
+                  <rect x="812" y="270" width="9" height="13" rx="1"/>
+                  <rect x="842" y="270" width="9" height="13" rx="1"/>
+                </g>
+              </g>
+              <rect x="600" y="330" width="300" height="20" fill="#210908"/>
+              <!-- Spanish flag banner -->
+              <rect x="600" y="346" width="75" height="14" fill="#AA151B"/>
+              <rect x="675" y="346" width="150" height="14" fill="#F1BF00"/>
+              <rect x="825" y="346" width="75" height="14" fill="#AA151B"/>
+            </svg>
+            <div class="hero-panel-veil"></div>
+          </div>
+        </div>
 
-          <!-- Dashed travel route curve across Paris-Berlin-Madrid -->
-          <path d="M 75 215 Q 450 52 825 205" fill="none" stroke="#FFF4D6" stroke-width="3.2" stroke-dasharray="12 10" opacity="0.9"/>
+        <!-- Dashed travel route curve across Paris-Berlin-Madrid -->
+        <svg class="hero-route-svg" viewBox="0 0 900 360" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 70 218 Q 450 56 830 208" fill="none" stroke="#FFF4D6" stroke-width="3" stroke-dasharray="11 9" stroke-linecap="round" opacity="0.88" vector-effect="non-scaling-stroke"/>
+        </svg>
 
-          <!-- Animated airplane aligned to curve -->
-          <g class="hero-plane" aria-hidden="true">
+        <!-- Crisp unstretched airplane animated smoothly along the curve -->
+        <span class="hero-plane-html" aria-hidden="true">
+          <svg viewBox="-28 -15 57 30" width="44" height="23">
             <path d="M-10.2 -3.7 Q-13.0 -3.7 -14.8 -5.6 L-20.6 -12.5 Q-21.2 -13.0 -22.0 -13.0 L-25.0 -13.0 Q-25.6 -13.0 -25.2 -12.2 L-22.4 -2.2 L-25.4 -0.9 Q-26.2 -0.6 -25.5 0.1 Q-20.0 3.5 -9.5 3.9 L14.0 3.9 Q20.5 3.9 26.2 1.7 Q27.2 1.3 26.9 0.5 Q26.4 -0.5 21.8 -2.1 Q16.8 -3.7 11.2 -3.7 Z" fill="#FFF7E2" stroke="#14264A" stroke-width="1.3" stroke-linejoin="round"/>
             <path d="M-17.8 -0.2 L-23.5 3.1 Q-24.0 3.4 -24.7 3.4 L-26.5 3.4 Q-27.1 3.4 -26.6 2.6 L-22.8 -0.9 Q-20.2 -1.2 -17.8 -0.2 Z" fill="#FFF7E2" stroke="#14264A" stroke-width="1.15" stroke-linejoin="round"/>
             <path d="M4.8 1.4 L-8.6 12.5 Q-9.2 13.0 -10.0 13.0 L-12.5 13.0 Q-13.1 13.0 -12.6 12.2 L-5.2 1.8 Q-0.8 1.1 4.8 1.4 Z" fill="#FFF7E2" stroke="#14264A" stroke-width="1.3" stroke-linejoin="round"/>
@@ -2275,8 +2466,8 @@
               <rect x="4.6" y="-1.85" width="2.35" height="2.2" rx="0.75"/>
               <rect x="9.5" y="-1.85" width="2.35" height="2.2" rx="0.75"/>
             </g>
-          </g>
-        </svg>
+          </svg>
+        </span>
       </div>
 
       <!-- POSTCARD OVERLAY -->
@@ -2288,7 +2479,7 @@
                 <span class="mode-dot" aria-hidden="true"></span>
                 Online fleksibel &middot; Offline di Pare
               </span>
-              <span class="postmark-ring" aria-hidden="true">PARE &rarr; <strong class="postmark-focus--fr">PARIS</strong> &middot; BERLIN &middot; MADRID</span>
+              <span class="postmark-ring" aria-hidden="true"><span class="pm-seg">PARE &rarr; <strong class="postmark-focus--fr">PARIS</strong></span><span class="pm-sep" aria-hidden="true"> &middot; </span><span class="pm-seg">BERLIN &middot; MADRID</span></span>
             </div>
 
             <div class="postage-cluster">
@@ -2313,12 +2504,12 @@
             Kursus Bahasa <span class="accent-fr">Prancis</span> di Pare
           </h1>
 
-          <p class="hero-sub hero-sub--wide"><strong>Hakim Learning Center</strong> menyelenggarakan <strong>kursus Bahasa Prancis di Pare</strong> level <strong>A1–B1</strong> secara bertahap dari dasar (mulai dari nol) untuk pelajar, mahasiswa, pekerja, hingga persiapan studi, budaya, dan traveling. Tersedia kelas <strong>online dengan jam fleksibel</strong> untuk peserta dari seluruh Indonesia serta kelas <strong>offline tatap muka</strong> di <strong>Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur</strong>.</p>
+          <p class="hero-sub hero-sub--wide">Kursus Bahasa Prancis level <strong>A1–B1</strong> bertahap dari nol untuk studi, kerja, budaya, dan traveling. Tersedia kelas <strong>online fleksibel</strong> seluruh Indonesia &amp; <strong>offline tatap muka di Pare</strong>.</p>
 
           <div class="hero-route-strip" aria-hidden="true">
             <span>PARE</span>
             <span class="hero-route-line">
-              <span class="hero-route-plane">&#9992;</span>
+              <span class="hero-route-plane"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></span>
             </span>
             <span><strong class="route-focus--fr">CDG</strong> &middot; BER &middot; MAD</span>
           </div>
@@ -2435,7 +2626,7 @@
         <div class="section-head">
           <span class="eyebrow eyebrow--light">Katalog WhatsApp</span>
           <h2 class="section-title" id="program-heading">Program Bahasa Prancis</h2>
-          <p class="section-lead">Program resmi sesuai katalog WhatsApp Hakim Learning Center untuk Bahasa Prancis. Harga, durasi, dan jadwal terbaru dikonfirmasi langsung oleh admin.</p>
+          <p class="section-lead">Program resmi sesuai katalog WhatsApp Hakim Learning Center untuk Bahasa Prancis. Biaya, durasi, dan jadwal terbaru dikonfirmasi langsung oleh admin.</p>
         </div>
 
         <div class="pkg-grid pkg-grid--3">
@@ -2455,7 +2646,7 @@
               <ul class="ticket-list">
               <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Kursus intensif Bahasa Prancis level A1–B1.</span></li>
               <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Fokus kemampuan mendengar, membaca, menulis, dan berbicara bertahap.</span></li>
-              <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Tersedia konsultasi durasi, jadwal, dan biaya langsung via admin.</span></li>
+              <li><span class="ticket-check" aria-hidden="true">&#10003;</span><span>Detail durasi, jadwal, dan biaya tanya langsung admin.</span></li>
               </ul>
               <div class="ticket-cta">
               <a class="btn btn-catalog btn-block" href="https://wa.me/p/27230521386637350/6282332657247" target="_blank" rel="noopener noreferrer">Lihat di katalog WhatsApp &#8599;</a>
@@ -2556,7 +2747,7 @@
             <ul class="mode-points">
               <li><span aria-hidden="true">&#10003;</span><span>Interaksi langsung tatap muka bersama pengajar.</span></li>
               <li><span aria-hidden="true">&#10003;</span><span>Alamat: <strong>Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur</strong> — <a class="map-inline-link" href="https://share.google/ncJcxyfSZCNutGvRH" target="_blank" rel="noopener noreferrer">Lihat di Google Maps &#8599;</a></span></li>
-              <li><span aria-hidden="true">&#10003;</span><span>Jam layanan profil Google: Senin–Jumat 07.00–17.00, Sabtu 08.00–12.00, Minggu tutup.</span></li>
+              <li><span aria-hidden="true">&#10003;</span><span>Jam layanan profil Google: Senin–Jumat 07.00–17.00 WIB, Sabtu 08.00–12.00 WIB, Minggu tutup.</span></li>
             </ul>
             <div class="mode-cta">
               <a class="btn btn-wa btn-block" href="https://wa.me/6282332657247" data-wa="offlinePare">
@@ -2701,7 +2892,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-p2" role="region" aria-labelledby="faq-t2" hidden>
-              <p>Tersedia keduanya: kelas <strong>online dengan jam fleksibel</strong> untuk peserta dari seluruh Indonesia, dan kelas <strong>offline tatap muka</strong> di <strong>Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur</strong> (<a class="faq-link" href="https://share.google/ncJcxyfSZCNutGvRH" target="_blank" rel="noopener noreferrer">lihat Google Maps</a>). Jam layanan sesuai profil Google: Senin–Jumat 07.00–17.00, Sabtu 08.00–12.00, Minggu tutup.</p>
+              <p>Tersedia keduanya: kelas <strong>online dengan jam fleksibel</strong> untuk peserta dari seluruh Indonesia, dan kelas <strong>offline tatap muka</strong> di <strong>Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur</strong> (<a class="faq-link" href="https://share.google/ncJcxyfSZCNutGvRH" target="_blank" rel="noopener noreferrer">lihat Google Maps</a>). Jam layanan sesuai profil Google: Senin–Jumat 07.00–17.00 WIB, Sabtu 08.00–12.00 WIB, Minggu tutup.</p>
             </div>
           </div>
           <div class="faq-item">
@@ -2819,9 +3010,9 @@
                 <span class="footer-contact-label">Jam layanan</span>
                 <dl class="footer-hours">
                   <dt>Senin–Jumat</dt>
-                  <dd>07.00–17.00</dd>
+                  <dd>07.00–17.00 WIB</dd>
                   <dt>Sabtu</dt>
-                  <dd>08.00–12.00</dd>
+                  <dd>08.00–12.00 WIB</dd>
                   <dt>Minggu</dt>
                   <dd class="is-closed">Tutup</dd>
                 </dl>
@@ -2953,6 +3144,13 @@
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape") closeMenu();
         });
+
+        document.addEventListener("click", function (e) {
+          if (!mobileDrawer.classList.contains("is-open")) return;
+          if (!mobileDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+            closeMenu();
+          }
+        });
       }
 
       /* 4. Chips frasa harian interaktif */
@@ -3002,6 +3200,55 @@
           }
         });
       });
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Animasi pesawat hero mengikuti kurva M 70 218 Q 450 56 830 208 (mulus & tanpa lompatan) */
+      (function initHeroPlane() {
+        var wrap = document.querySelector(".hero-scene-wrap");
+        var plane = document.querySelector(".hero-plane-html");
+        if (!wrap || !plane) return;
+
+        var p0 = { x: 70 / 900, y: 218 / 360 };
+        var p1 = { x: 450 / 900, y: 56 / 360 };
+        var p2 = { x: 830 / 900, y: 208 / 360 };
+
+        function place(t) {
+          var rect = wrap.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var u = 1 - t;
+          var x = u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x;
+          var y = u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y;
+          var dx = (2 * u * (p1.x - p0.x) + 2 * t * (p2.x - p1.x)) * rect.width;
+          var dy = (2 * u * (p1.y - p0.y) + 2 * t * (p2.y - p1.y)) * rect.height;
+          var angle = Math.atan2(dy, dx) * (180 / Math.PI);
+          var op = 1;
+          if (t < 0.08) op = t / 0.08;
+          else if (t > 0.92) op = (1 - t) / 0.08;
+          plane.style.left = (x * 100).toFixed(2) + "%";
+          plane.style.top = (y * 100).toFixed(2) + "%";
+          plane.style.opacity = op.toFixed(3);
+          plane.style.transform = "translate(-50%, -50%) rotate(" + angle.toFixed(2) + "deg)";
+        }
+
+        if (reducedMotion) {
+          place(0.5);
+          plane.style.opacity = "1";
+          window.addEventListener("resize", function () { place(0.5); }, { passive: true });
+          return;
+        }
+
+        var duration = 9000;
+        var start = null;
+        function tick(now) {
+          if (start === null) start = now - duration * 0.25;
+          var t = ((now - start) % duration) / duration;
+          place(t);
+          window.requestAnimationFrame(tick);
+        }
+        place(0.25);
+        window.requestAnimationFrame(tick);
+      })();
+
       document.querySelectorAll("[data-carousel-dots]").forEach(function (dotsWrap) {
         var selector = dotsWrap.getAttribute("data-carousel-dots");
         var track = selector ? document.querySelector(selector) : null;
