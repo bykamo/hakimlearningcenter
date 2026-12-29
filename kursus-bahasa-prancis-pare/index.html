@@ -1888,6 +1888,114 @@
       }
     }
 
+      /* ============================================================
+       MOBILE CAROUSEL (<768px) — Jalur, Program, Testimoni
+       ============================================================ */
+    .carousel-dots {
+      display: none;
+    }
+
+    @media (max-width: 767.98px) {
+      .tracks-grid,
+      .pkg-grid,
+      .testi-grid {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 14px;
+        margin-inline: -18px;
+        padding: 6px 18px 20px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 18px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .tracks-grid::-webkit-scrollbar,
+      .pkg-grid::-webkit-scrollbar,
+      .testi-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tracks-grid > .dest-card,
+      .pkg-grid > .ticket-card,
+      .testi-grid > .testi-postcard {
+        flex: 0 0 85%;
+        min-width: 0;
+        scroll-snap-align: start;
+      }
+
+      /* Pastikan kartu peek berikutnya langsung tampak tanpa tertahan reveal */
+      .js-ready .tracks-grid > .reveal,
+      .js-ready .pkg-grid > .reveal,
+      .js-ready .testi-grid > .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .carousel-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        margin-top: 2px;
+      }
+
+      .carousel-dot {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        min-width: 28px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .carousel-dot::before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(250, 245, 235, 0.3);
+        box-shadow: inset 0 0 0 1px rgba(250, 245, 235, 0.14);
+        transition: width 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+      }
+
+      .carousel-dot.is-active,
+      .carousel-dot[aria-current="true"] {
+        min-width: 36px;
+      }
+
+      .carousel-dot.is-active::before,
+      .carousel-dot[aria-current="true"]::before {
+        width: 24px;
+        background: linear-gradient(90deg, var(--berlin-gold) 0%, var(--berlin-gold-bright) 100%);
+        box-shadow: 0 0 0 1.5px var(--paris-950), 0 0 0 2.5px rgba(252, 211, 77, 0.55);
+      }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js-ready .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="theme-fr">
@@ -1913,12 +2021,6 @@
       </nav>
 
       <div class="header-actions">
-        <a class="header-wa" href="https://wa.me/6282332657247" data-wa="prancis" aria-label="Chat WhatsApp admin">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.78 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2.02.9 2.17.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/>
-          </svg>
-          <span class="header-wa-label">WhatsApp</span>
-        </a>
         <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Buka menu navigasi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"/>
@@ -2406,7 +2508,13 @@
               </div>
             </div>
           </article>
+        
+        <div class="carousel-dots" role="group" aria-label="Navigasi kartu program kelas" data-carousel-dots=".pkg-grid">
+          <button class="carousel-dot is-active" type="button" aria-label="Ke kartu 1" aria-current="true"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 2"></button>
+          <button class="carousel-dot" type="button" aria-label="Ke kartu 3"></button>
         </div>
+      </div>
       </div>
     </section>
 
@@ -2890,6 +2998,82 @@
             if (panel) panel.hidden = false;
           }
         });
+      });
+      document.querySelectorAll("[data-carousel-dots]").forEach(function (dotsWrap) {
+        var selector = dotsWrap.getAttribute("data-carousel-dots");
+        var track = selector ? document.querySelector(selector) : null;
+        if (!track) return;
+
+        var cards = Array.prototype.slice.call(track.children);
+        var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll(".carousel-dot"));
+        if (!cards.length || !dots.length) return;
+
+        var ticking = false;
+
+        function getStepWidth() {
+          var cardWidth = cards[0].getBoundingClientRect().width;
+          var styles = window.getComputedStyle(track);
+          var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+          return cardWidth + gap;
+        }
+
+        function setActiveDot(activeIdx) {
+          dots.forEach(function (dot, i) {
+            var isActive = i === activeIdx;
+            dot.classList.toggle("is-active", isActive);
+            if (isActive) {
+              dot.setAttribute("aria-current", "true");
+            } else {
+              dot.removeAttribute("aria-current");
+            }
+          });
+        }
+
+        function updateActiveDot() {
+          var maxScroll = track.scrollWidth - track.clientWidth;
+          if (maxScroll <= 0) {
+            setActiveDot(0);
+            return;
+          }
+          if (track.scrollLeft >= maxScroll - 4) {
+            setActiveDot(dots.length - 1);
+            return;
+          }
+          var step = getStepWidth();
+          if (step <= 0) return;
+          var idx = Math.round(track.scrollLeft / step);
+          if (idx < 0) idx = 0;
+          if (idx > dots.length - 1) idx = dots.length - 1;
+          setActiveDot(idx);
+        }
+
+        function onScrollOrResize() {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            updateActiveDot();
+          });
+        }
+
+        dots.forEach(function (dot, idx) {
+          dot.addEventListener("click", function () {
+            var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            var targetLeft = idx === dots.length - 1 ? maxScroll : Math.min(maxScroll, idx * getStepWidth());
+            if (typeof track.scrollTo === "function") {
+              track.scrollTo({
+                left: targetLeft,
+                behavior: reducedMotion ? "auto" : "smooth"
+              });
+            } else {
+              track.scrollLeft = targetLeft;
+            }
+          });
+        });
+
+        track.addEventListener("scroll", onScrollOrResize, { passive: true });
+        window.addEventListener("resize", onScrollOrResize, { passive: true });
+        updateActiveDot();
       });
     })();
   </script>
