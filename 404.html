@@ -165,37 +165,6 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    .header-wa {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      min-width: 44px;
-      padding: 0 11px;
-      border-radius: 9999px;
-      background: var(--wa);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.875rem;
-      text-decoration: none;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(26, 135, 84, 0.34);
-    }
-
-    .header-wa:hover {
-      background: var(--wa-hover);
-    }
-
-    .header-wa svg {
-      width: 19px;
-      height: 19px;
-    }
-
-    .header-wa-label {
-      display: none;
-    }
-
     /* Postcard */
     .postcard {
       width: 100%;
@@ -236,8 +205,10 @@
     }
 
     @keyframes flyCurve {
-      0% { offset-distance: 2%; }
-      100% { offset-distance: 98%; }
+      0% { offset-distance: 2%; opacity: 0; }
+      7% { opacity: 1; }
+      93% { opacity: 1; }
+      100% { offset-distance: 98%; opacity: 0; }
     }
 
     .airmail-stripe {
@@ -511,8 +482,6 @@
       .nav-brand-logo { height: 46px; }
       .nav-brand-name { font-size: 1.02rem; }
       .nav-brand-sub { font-size: 0.72rem; letter-spacing: 0.02em; }
-      .header-wa { min-height: 46px; padding: 0 16px; }
-      .header-wa-label { display: inline; }
       .postcard-scene { height: 156px; }
       .postcard-body { padding: 30px 34px 28px; }
       .postcard-top { gap: 14px; }
@@ -530,7 +499,62 @@
     }
 
     @media (min-width: 768px) {
-      .desktop-nav { display: flex; }
+      .header-inner { padding-inline: 16px 14px; }
+      .desktop-nav { display: flex; margin-left: auto; }
+    }
+
+    @media (max-width: 639.98px) {
+      body {
+        justify-content: flex-start;
+        padding-top: calc(var(--header-h) + var(--nav-top) + 16px + env(safe-area-inset-top));
+        padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      }
+      .postcard-scene {
+        height: 112px;
+      }
+      .postcard-body {
+        padding: 18px 18px 20px;
+      }
+      .postcard-top {
+        padding-bottom: 14px;
+      }
+      .content {
+        padding: 16px 0 18px;
+      }
+      .quick-links {
+        margin-top: 16px;
+        padding-top: 12px;
+      }
+      .quick-links-list {
+        display: block;
+        margin-top: 2px;
+      }
+    }
+
+    @media (max-width: 479.98px) {
+      .floating-wa {
+        width: 52px;
+        height: 52px;
+        min-height: 52px;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+      }
+      .floating-wa span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    }
+
+    .pm-seg {
+      white-space: nowrap;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -548,7 +572,7 @@
         <img class="nav-brand-logo" src="/assets/logo.webp" alt="Logo Hakim Learning Center Pare" width="512" height="507" decoding="async" />
         <span class="nav-brand-text">
           <span class="nav-brand-name">Hakim Learning Center</span>
-          <span class="nav-brand-sub">Online &amp; Offline Courses</span>
+          <span class="nav-brand-sub">Kursus Online &amp; Offline</span>
         </span>
       </a>
 
@@ -558,11 +582,6 @@
         <a href="/kursus-bahasa-jerman-pare/">Jerman</a>
         <a href="/kursus-bahasa-spanyol-pare/">Spanyol</a>
       </nav>
-
-      <a class="header-wa" href="https://wa.me/6282332657247?text=Halo%20admin%20Hakim%20Learning%20Center%2C%20saya%20mencari%20informasi%20kursus." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp admin">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.78 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2.02.9 2.17.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
-        <span class="header-wa-label">WhatsApp</span>
-      </a>
     </div>
   </header>
 
@@ -791,7 +810,7 @@
           </div>
           <span>
             <span class="brand-name">Hakim Learning Center</span>
-            <span class="brand-sub">Online &amp; Offline Courses</span>
+            <span class="brand-sub">Kursus Online &amp; Offline</span>
           </span>
         </a>
 
@@ -802,7 +821,7 @@
       </div>
 
       <div class="content">
-        <p class="eyebrow">PARE &rarr; PARIS &middot; BERLIN &middot; MADRID</p>
+        <p class="eyebrow"><span class="pm-seg">PARE &rarr; PARIS</span> &middot; <span class="pm-seg">BERLIN &middot; MADRID</span></p>
         <h1>Halaman tidak ditemukan</h1>
         <p class="lead">
           Kartu pos yang kamu cari belum sampai atau alamat tautannya sudah berubah. Silakan kembali ke beranda atau hubungi admin WhatsApp untuk info kursus Bahasa Prancis, Jerman, dan Spanyol level A1–B1.
@@ -825,9 +844,11 @@
 
       <p class="quick-links">
         Atau langsung buka halaman kursus:
-        <a href="/kursus-bahasa-prancis-pare/">Prancis</a> &middot;
-        <a href="/kursus-bahasa-jerman-pare/">Jerman</a> &middot;
-        <a href="/kursus-bahasa-spanyol-pare/">Spanyol</a>
+        <span class="quick-links-list">
+          <a href="/kursus-bahasa-prancis-pare/">Prancis</a> &middot;
+          <a href="/kursus-bahasa-jerman-pare/">Jerman</a> &middot;
+          <a href="/kursus-bahasa-spanyol-pare/">Spanyol</a>
+        </span>
       </p>
     </div>
 
