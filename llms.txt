@@ -1,14 +1,14 @@
 # Hakim Learning Center
 
-> Kursus Bahasa Prancis, Jerman, dan Spanyol level A1–B1 dengan kelas online jam fleksibel untuk peserta dari seluruh Indonesia serta kelas offline tatap muka di Pare, Jawa Timur.
+> Kursus Bahasa Prancis, Jerman, dan Spanyol level A1–B1. Kelas Reguler dan Kelas Intensif khusus offline tatap muka di Pare, Jawa Timur; Private Class 1-on-1 tersedia online (Google Meet 60 menit/meeting, jam fleksibel) untuk seluruh Indonesia dan offline di Pare.
 
 ## Ringkasan Entitas
 - Nama resmi: Hakim Learning Center
 - Situs resmi: https://hakimlc.web.id/
 - Fokus pembelajaran: Kursus Bahasa Prancis (FR), Bahasa Jerman (DE), dan Bahasa Spanyol (ES) level A1–B1 secara bertahap dari dasar
-- Mode belajar:
-  - Online: jam fleksibel menyesuaikan jadwal siswa dan pengajar (melayani seluruh Indonesia)
-  - Offline: tatap muka di Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur, Indonesia
+- Mode belajar per program:
+  - Kelas Reguler & Kelas Intensif: **hanya offline** tatap muka di Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur, Indonesia
+  - Private Class 1-on-1: **online** via Google Meet 60 menit/meeting dengan jam fleksibel (melayani seluruh Indonesia) maupun **offline** tatap muka di Pare
 - Jam layanan (sesuai profil Google): Senin–Jumat 07.00–17.00 WIB, Sabtu 08.00–12.00 WIB, Minggu tutup
 - Rating profil Google yang ditampilkan di situs: 4,9 dari 5 (101 ulasan Google)
 
@@ -18,13 +18,14 @@
 - [Kursus Bahasa Spanyol di Pare](https://hakimlc.web.id/kursus-bahasa-spanyol-pare/): Halaman resmi Bahasa Spanyol level A1–B1 (Kelas Reguler, Kelas Intensif Spanyol, dan Private Class untuk studi, kerja, budaya, dan traveling), roadmap A1–B1, ulasan Google, dan FAQ.
 
 ## Program & Harga Resmi (IDR)
-Tersedia untuk Bahasa Prancis, Jerman, dan Spanyol (level A1–B1), baik online jam fleksibel maupun offline tatap muka di Pare:
-- **Kelas Reguler (Prancis / Jerman / Spanyol):** Rp1.200.000 — durasi 1 bulan (4 pekan), belajar 1,5 jam/hari Senin–Jumat. Fasilitas: buku pelajaran, softcopy & audio materi, dan e-certificate.
-- **Kelas Intensif (Prancis / Jerman / Spanyol):** Rp2.300.000 — durasi 1 bulan (4 pekan), belajar 3 jam/hari (180 menit) Senin–Jumat, kelas dibuka tanpa minimal kuota. Fasilitas: buku pelajaran, softcopy & audio materi, dan e-certificate.
+Tersedia untuk Bahasa Prancis, Jerman, dan Spanyol (level A1–B1). Perhatikan perbedaan mode belajar setiap program:
+- **Kelas Reguler (Prancis / Jerman / Spanyol) — khusus offline di Pare:** Rp1.200.000/bulan (4 pekan), belajar 1,5 jam/hari Senin–Jumat. Level **A1 ditempuh 4 bulan** (total A1: 4 × Rp1.200.000 = Rp4.800.000). Durasi A2 dan B1 tidak ditetapkan tetap — konsultasikan dengan admin. Fasilitas: buku pelajaran, softcopy & audio materi, dan e-certificate.
+- **Kelas Intensif (Prancis / Jerman / Spanyol) — khusus offline di Pare:** Rp2.300.000/bulan (4 pekan), belajar 3 jam/hari (180 menit) Senin–Jumat, kelas dibuka tanpa minimal kuota. Level **A1 ditempuh 2 bulan** (total A1: 2 × Rp2.300.000 = Rp4.600.000). Durasi A2 dan B1 tidak ditetapkan tetap — konsultasikan dengan admin. Fasilitas: buku pelajaran, softcopy & audio materi, dan e-certificate.
   - Prancis A1.1 ([FRENCH Course Intensive di katalog WhatsApp](https://wa.me/p/27230521386637350/6282332657247)): Méthode de Français Tendance A1, Cahier d'activité Tendance A1, video dan audio Tendance A1, e-certificate.
   - Jerman A1.1: Netzwerk Kursbuch A1.1, Hören und Sprechen A1.1, Grammatik Übungen A1.1, e-certificate, kelas baru dibuka tiap bulan.
 - **Private Class 1-on-1 ([Private French/German/Spanish Online & Offline di katalog WhatsApp](https://wa.me/p/26829627993305975/6282332657247)):**
   - Paket: 5 jam Rp495.000 | 10 jam Rp950.000 | 20 jam Rp1.850.000.
+  - Progres belajar tergantung kecepatan siswa dan variatif tiap peserta.
   - One-on-one tutor, online via Google Meet 60 menit/meeting, flexible time, bisa request materi, free soft-copy materi, free e-certificate tiap selesai program.
   - Cetak buku tambah Rp100.000 (kelas offline).
 - [Konsultasi Program](https://wa.me/6282332657247): Bantuan memilih bahasa (Prancis, Jerman, atau Spanyol), program (Reguler, Intensif, atau Private), target level A1–B1, dan mode belajar melalui WhatsApp admin.
@@ -42,7 +43,7 @@ Tersedia untuk Bahasa Prancis, Jerman, dan Spanyol (level A1–B1), baik online 
 ## Bagian Situs Utama
 - [Jalur Bahasa Prancis, Jerman & Spanyol](https://hakimlc.web.id/#jalur)
 - [Peta Level A1–B1](https://hakimlc.web.id/#level)
-- [Mode Online & Offline Pare](https://hakimlc.web.id/#mode-belajar)
+- [Mode Belajar per Program (Privat Online & Offline Pare)](https://hakimlc.web.id/#mode-belajar)
 - [Program Kelas](https://hakimlc.web.id/#paket)
 - [Ulasan Google](https://hakimlc.web.id/#testimoni)
 - [Tanya Jawab (FAQ)](https://hakimlc.web.id/#faq)
