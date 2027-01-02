@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Kursus Bahasa Spanyol di Pare A1–B1 | Hakim LC</title>
   <meta name="description" content="Kursus Bahasa Spanyol Pare A1–B1. Reguler Rp1,2 jt, Intensif Rp2,3 jt, Private mulai Rp495 rb. Online fleksibel &amp; offline di Pare." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -290,7 +290,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
     body {
       margin: 0;
       font-family: var(--font-body);
@@ -299,6 +299,7 @@
       color: var(--ink-dark);
       background: var(--paper-100);
       overflow-x: clip;
+      touch-action: manipulation;
     }
     img, svg { display: block; max-width: 100%; }
     a { color: inherit; }
@@ -434,16 +435,17 @@
     /* Reveal animation — postcard 3D lift (safe default visible if JS disabled) */
     .js-ready .reveal:not(.is-settled) {
       opacity: 0;
-      transform: perspective(900px) translate3d(0, 22px, 0) rotateX(6deg);
+      transform: perspective(960px) translate3d(0, 18px, 0) rotateX(4.5deg);
       transform-origin: center bottom;
+      will-change: transform, opacity;
       transition:
-        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+        opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
       backface-visibility: hidden;
     }
     .js-ready .reveal.is-visible:not(.is-settled) {
       opacity: 1;
-      transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg);
+      transform: perspective(960px) translate3d(0, 0, 0) rotateX(0deg);
     }
 
     .btn-wa {
@@ -908,11 +910,11 @@
       top: 40%;
       width: 44px;
       height: 23px;
-      transform: translate(-50%, -50%) rotate(-1deg);
+      transform: translate3d(-50%, -50%, 0) rotate(-1deg);
       transform-origin: center center;
       z-index: 3;
       pointer-events: none;
-      will-change: transform, left, top, opacity;
+      will-change: transform, opacity;
     }
     .hero-plane-html svg {
       display: block;
@@ -1055,13 +1057,13 @@
     /* Route plane is rendered via .hero-plane-html and animated cleanly along curve */
 
     @keyframes floatBubble {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
     }
 
     @keyframes floatBubbleCenter {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, -5px); }
+      0%, 100% { transform: translate3d(-50%, 0, 0); }
+      50% { transform: translate3d(-50%, -5px, 0); }
     }
 
     /* Hero Postcard Card */
@@ -1275,25 +1277,36 @@
 
     .hero-route-plane {
       position: absolute;
+      left: 4%;
+      right: 4px;
       top: 50%;
-      transform: translate3d(var(--px-strip-plane, 0px), -50%, 0) rotate(90deg);
+      height: 16px;
       line-height: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      left: 0;
+      display: block;
+      transform: translate3d(var(--px-strip-plane, 0px), -50%, 0);
+      pointer-events: none;
       color: var(--paris-900);
-      animation: slideRoute 5.5s ease-in-out infinite alternate;
+    }
+    .hero-route-glider {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      height: 16px;
+      will-change: transform;
+      animation: slideRoute 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
     }
     .hero-route-plane svg {
       width: 16px;
       height: 16px;
       display: block;
+      flex-shrink: 0;
+      transform: rotate(90deg);
     }
 
     @keyframes slideRoute {
-      0% { left: 4%; }
-      100% { left: calc(100% - 20px); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(calc(100% - 16px), 0, 0); }
     }
 
     .hero-cta-group {
@@ -2492,6 +2505,7 @@
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+        will-change: auto !important;
       }
 
       .carousel-dots {
@@ -2592,19 +2606,41 @@
 
     /* Subtle 3D Scroll Diorama & Postcard Hover Tilt */
     .hero-parallax-far {
-      transform: translateY(var(--py-far, 0px));
+      transform: translate3d(0, var(--py-far, 0px), 0);
     }
     .hero-parallax-mid--fr {
-      transform: translateY(var(--py-mid-fr, 0px));
+      transform: translate3d(0, var(--py-mid-fr, 0px), 0);
     }
     .hero-parallax-mid--de {
-      transform: translateY(var(--py-mid-de, 0px));
+      transform: translate3d(0, var(--py-mid-de, 0px), 0);
     }
     .hero-parallax-mid--es {
-      transform: translateY(var(--py-mid-es, 0px));
+      transform: translate3d(0, var(--py-mid-es, 0px), 0);
     }
     .hero-route-svg {
       transform: translate3d(0, var(--py-route, 0px), 0);
+    }
+    .hero-route-svg,
+    .hero-postcard,
+    .hero-logo-stamp,
+    .stamp-box,
+    .postmark-ring,
+    .hero-route-plane {
+      will-change: transform;
+    }
+    .hero.is-offscreen .hero-route-svg,
+    .hero.is-offscreen .hero-postcard,
+    .hero.is-offscreen .hero-logo-stamp,
+    .hero.is-offscreen .stamp-box,
+    .hero.is-offscreen .postmark-ring,
+    .hero.is-offscreen .hero-route-plane,
+    .hero.is-offscreen .hero-plane-html,
+    .hero.is-offscreen .hero-route-glider {
+      will-change: auto;
+    }
+    .hero.is-offscreen .hero-route-glider,
+    .hero.is-offscreen .scene-bubble {
+      animation-play-state: paused;
     }
     .hero-card-wrap {
       perspective: 1200px;
@@ -2612,11 +2648,11 @@
 
     @media (max-width: 767.98px) {
       .js-ready .reveal:not(.is-settled) {
-        transform: perspective(700px) translate3d(0, 14px, 0) rotateX(3deg);
-        transition-duration: 0.48s, 0.54s;
+        transform: perspective(800px) translate3d(0, 12px, 0) rotateX(2.5deg);
+        transition-duration: 0.44s, 0.5s;
       }
       .js-ready .reveal.is-visible:not(.is-settled) {
-        transform: perspective(700px) translate3d(0, 0, 0) rotateX(0deg);
+        transform: perspective(800px) translate3d(0, 0, 0) rotateX(0deg);
       }
     }
 
@@ -2647,7 +2683,7 @@
       .tilt-card.is-tilting {
         will-change: transform;
         transition:
-          transform 0.12s ease-out,
+          transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
           box-shadow 0.24s ease;
       }
       .tilt-card.is-tilting::after {
@@ -2680,9 +2716,22 @@
         --pr-logo: 0deg !important;
         --px-strip-plane: 0px !important;
       }
+      .hero-route-svg,
+      .hero-postcard,
+      .hero-logo-stamp,
+      .stamp-box,
+      .postmark-ring,
+      .hero-route-plane,
+      .hero-plane-html,
+      .hero-route-glider {
+        will-change: auto !important;
+      }
       .hero-route-plane {
+        transform: translate3d(0, -50%, 0) !important;
+      }
+      .hero-route-glider {
         animation: none !important;
-        left: calc(50% - 8px) !important;
+        transform: translate3d(calc(50% - 8px), 0, 0) !important;
       }
       .js-ready .reveal,
       .js-ready .reveal:not(.is-settled),
@@ -2690,6 +2739,7 @@
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+        will-change: auto !important;
       }
       .tilt-card,
       .tilt-card.is-tilting {
@@ -3090,7 +3140,7 @@
           <div class="hero-route-strip" aria-hidden="true">
             <span>PARE</span>
             <span class="hero-route-line">
-              <span class="hero-route-plane"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></span>
+              <span class="hero-route-plane"><span class="hero-route-glider"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></span></span>
             </span>
             <span>CDG &middot; BER &middot; <strong class="route-focus--es">MAD</strong></span>
           </div>
@@ -3956,17 +4006,225 @@
           }
         });
       });
-      /* Efek scroll 3D halus: reveal perspektif, parallax hero, dan hover tilt desktop */
+      /* Efek scroll 3D halus: reveal perspektif, parallax hero (lerp rAF), dan hover tilt desktop */
       var motionQuery = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
       var finePointerQuery = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)");
       var reducedMotion = Boolean(motionQuery && motionQuery.matches);
       var revealObserver = null;
       var heroParallaxEl = document.querySelector(".hero");
+      var heroObserver = null;
+      var heroInView = true;
       var parallaxActive = false;
-      var parallaxTicking = false;
+      var parallaxRafId = 0;
       var parallaxHeroHeight = 0;
-      var lastParallaxP = -1;
+      var parallaxIsMobile = window.innerWidth < 768;
+      var targetParallaxP = 0;
+      var currentParallaxP = 0;
+      var lastParallaxNow = null;
+      var lastRenderedParallaxP = -1;
       var tiltCleanupFns = [];
+
+      var parallaxNodes = heroParallaxEl ? {
+        far: Array.prototype.slice.call(heroParallaxEl.querySelectorAll(".hero-parallax-far")),
+        midFr: heroParallaxEl.querySelector(".hero-parallax-mid--fr"),
+        midDe: heroParallaxEl.querySelector(".hero-parallax-mid--de"),
+        midEs: heroParallaxEl.querySelector(".hero-parallax-mid--es"),
+        routeSvg: heroParallaxEl.querySelector(".hero-route-svg"),
+        card: heroParallaxEl.querySelector(".hero-postcard"),
+        postmark: heroParallaxEl.querySelector(".postmark-ring"),
+        stamp: heroParallaxEl.querySelector(".stamp-box"),
+        logo: heroParallaxEl.querySelector(".hero-logo-stamp"),
+        stripPlane: heroParallaxEl.querySelector(".hero-route-plane")
+      } : null;
+
+      /* Animasi pesawat hero mengikuti kurva M 70 218 Q 450 56 830 208 (GPU transform + arc-length linear) */
+      var heroPlaneApi = (function createHeroPlaneController() {
+        var wrap = document.querySelector(".hero-scene-wrap");
+        var plane = document.querySelector(".hero-plane-html");
+        var noop = {
+          setParallaxY: function () {},
+          setActive: function () {},
+          setReducedMotion: function () {}
+        };
+        if (!wrap || !plane) return noop;
+
+        var p0 = { x: 70 / 900, y: 218 / 360 };
+        var p1 = { x: 450 / 900, y: 56 / 360 };
+        var p2 = { x: 830 / 900, y: 208 / 360 };
+        var SAMPLES = 64;
+        var arcDist = new Array(SAMPLES + 1);
+        var totalArcLen = 1;
+        var duration = 9000;
+        var elapsed = duration * 0.25;
+        var wrapW = 0;
+        var wrapH = 0;
+        var planeHalfW = 22;
+        var planeHalfH = 11.5;
+        var parallaxY = 0;
+        var isActive = true;
+        var rafId = 0;
+        var lastNow = null;
+        var lastOpacity = -1;
+        var currentT = 0.25;
+
+        // Posisikan sekali di (0,0), lalu animasikan murni lewat transform & opacity
+        plane.style.left = "0px";
+        plane.style.top = "0px";
+
+        function evalPoint(t) {
+          var u = 1 - t;
+          return {
+            x: (u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x) * wrapW,
+            y: (u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y) * wrapH
+          };
+        }
+
+        function rebuildArcTable() {
+          arcDist[0] = 0;
+          var prev = evalPoint(0);
+          for (var i = 1; i <= SAMPLES; i++) {
+            var curr = evalPoint(i / SAMPLES);
+            var dx = curr.x - prev.x;
+            var dy = curr.y - prev.y;
+            arcDist[i] = arcDist[i - 1] + Math.sqrt(dx * dx + dy * dy);
+            prev = curr;
+          }
+          totalArcLen = arcDist[SAMPLES] || 1;
+        }
+
+        function arcToT(s) {
+          var target = Math.max(0, Math.min(1, s)) * totalArcLen;
+          var lo = 0;
+          var hi = SAMPLES;
+          while (lo < hi) {
+            var mid = (lo + hi) >> 1;
+            if (arcDist[mid] < target) lo = mid + 1;
+            else hi = mid;
+          }
+          if (lo === 0) return 0;
+          var d0 = arcDist[lo - 1];
+          var d1 = arcDist[lo];
+          var frac = d1 > d0 ? (target - d0) / (d1 - d0) : 0;
+          return (lo - 1 + frac) / SAMPLES;
+        }
+
+        function smoothstep(edge0, edge1, x) {
+          var v = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+          return v * v * (3 - 2 * v);
+        }
+
+        function renderAt(t, op) {
+          if (!wrapW || !wrapH) return;
+          currentT = t;
+          var u = 1 - t;
+          var x = (u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x) * wrapW;
+          var y = (u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y) * wrapH;
+          var dx = (2 * u * (p1.x - p0.x) + 2 * t * (p2.x - p1.x)) * wrapW;
+          var dy = (2 * u * (p1.y - p0.y) + 2 * t * (p2.y - p1.y)) * wrapH;
+          var angle = Math.atan2(dy, dx) * (180 / Math.PI);
+          var tx = x - planeHalfW;
+          var ty = y + parallaxY - planeHalfH;
+          if (Math.abs(op - lastOpacity) > 0.002 || (op === 1 && lastOpacity !== 1)) {
+            lastOpacity = op;
+            plane.style.opacity = op === 1 ? "1" : op.toFixed(3);
+          }
+          plane.style.transform =
+            "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0) rotate(" + angle.toFixed(2) + "deg)";
+        }
+
+        function measure() {
+          var w = wrap.clientWidth;
+          var h = wrap.clientHeight;
+          if (!w || !h) return;
+          wrapW = w;
+          wrapH = h;
+          planeHalfW = (plane.offsetWidth || 44) * 0.5;
+          planeHalfH = (plane.offsetHeight || 23) * 0.5;
+          rebuildArcTable();
+          if (reducedMotion) {
+            renderAt(0.5, 1);
+          } else {
+            var s = (elapsed % duration) / duration;
+            var op = s < 0.08 ? smoothstep(0, 0.08, s) : (s > 0.92 ? 1 - smoothstep(0.92, 1, s) : 1);
+            renderAt(arcToT(s), op);
+          }
+        }
+
+        function stop() {
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          lastNow = null;
+        }
+
+        function tick(now) {
+          if (reducedMotion || !isActive || document.hidden) {
+            rafId = 0;
+            lastNow = null;
+            if (reducedMotion) renderAt(0.5, 1);
+            return;
+          }
+          if (lastNow !== null) {
+            var dt = now - lastNow;
+            if (dt > 100) dt = 100;
+            else if (dt < 0) dt = 0;
+            elapsed = (elapsed + dt) % duration;
+          }
+          lastNow = now;
+          var s = elapsed / duration;
+          var op = 1;
+          if (s < 0.08) op = smoothstep(0, 0.08, s);
+          else if (s > 0.92) op = 1 - smoothstep(0.92, 1, s);
+          renderAt(arcToT(s), op);
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        function start() {
+          if (reducedMotion || !isActive || document.hidden || rafId) return;
+          lastNow = null;
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        measure();
+
+        if ("ResizeObserver" in window) {
+          var ro = new ResizeObserver(function () { measure(); });
+          ro.observe(wrap);
+        } else {
+          window.addEventListener("resize", measure, { passive: true });
+        }
+
+        if (reducedMotion) {
+          renderAt(0.5, 1);
+        } else {
+          start();
+        }
+
+        return {
+          setParallaxY: function (py) {
+            parallaxY = py;
+            if (!rafId && wrapW && wrapH) {
+              var op = reducedMotion ? 1 : (lastOpacity < 0 ? 1 : lastOpacity);
+              renderAt(reducedMotion ? 0.5 : currentT, op);
+            }
+          },
+          setActive: function (nextActive) {
+            isActive = Boolean(nextActive);
+            if (isActive && !reducedMotion && !document.hidden) start();
+            else stop();
+          },
+          setReducedMotion: function (nextReduced) {
+            if (nextReduced) {
+              stop();
+              parallaxY = 0;
+              renderAt(0.5, 1);
+            } else if (isActive && !document.hidden) {
+              start();
+            }
+          }
+        };
+      })();
 
       function settleReveal(el) {
         if (!el || el.classList.contains("is-settled")) return;
@@ -4027,9 +4285,60 @@
           return;
         }
 
-        // Stagger halus antar kartu saudara (maks 180ms)
+        // Batch seluruh pembacaan layout terlebih dahulu untuk menghindari layout thrash
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var states = revealEls.map(function (el) {
+          var isCarousel = isMobileCarouselCard(el);
+          var rect = isCarousel ? null : el.getBoundingClientRect();
+          return {
+            el: el,
+            isCarousel: isCarousel,
+            aboveFold: Boolean(rect && rect.width > 0 && rect.height > 0 && rect.top < vh * 0.96)
+          };
+        });
+
+        // Stagger halus antar kartu saudara (maks 110ms)
         var groupCounts = new Map();
-        revealEls.forEach(function (el) {
+        var pendingBatch = [];
+        var batchRaf = 0;
+
+        function flushRevealBatch() {
+          batchRaf = 0;
+          var list = pendingBatch;
+          pendingBatch = [];
+          for (var i = 0; i < list.length; i++) {
+            settleReveal(list[i]);
+          }
+        }
+
+        revealObserver = new IntersectionObserver(function (entries) {
+          var added = false;
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              pendingBatch.push(entries[i].target);
+              revealObserver.unobserve(entries[i].target);
+              added = true;
+            }
+          }
+          if (added && !batchRaf) {
+            batchRaf = window.requestAnimationFrame(flushRevealBatch);
+          }
+        }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+
+        document.documentElement.classList.add("js-ready");
+
+        for (var i = 0; i < states.length; i++) {
+          var st = states[i];
+          var el = st.el;
+          if (st.isCarousel) {
+            el.classList.add("is-visible", "is-settled");
+            continue;
+          }
+          if (st.aboveFold) {
+            el.classList.add("is-visible", "is-settled");
+            el.style.removeProperty("--reveal-delay");
+            continue;
+          }
           var parent = el.parentElement;
           if (parent && (
             el.classList.contains("dest-card") ||
@@ -4044,65 +4353,55 @@
           )) {
             var idx = groupCounts.get(parent) || 0;
             groupCounts.set(parent, idx + 1);
-            var delay = Math.min(idx % 3, 2) * 65;
+            var delay = Math.min(idx % 3, 2) * 55;
             el.style.setProperty("--reveal-delay", delay + "ms");
           }
-        });
-
-        document.documentElement.classList.add("js-ready");
-
-        revealObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              settleReveal(entry.target);
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
-
-        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-        revealEls.forEach(function (el) {
-          if (isMobileCarouselCard(el)) {
-            el.classList.add("is-visible", "is-settled");
-            return;
-          }
-          var rect = el.getBoundingClientRect();
-          // Jangan biarkan elemen di dalam tab hidden atau yang sudah terlewati tertahan tersembunyi
-          if (rect.width > 0 && rect.height > 0 && rect.top < vh * 0.96) {
-            el.classList.add("is-visible", "is-settled");
-            el.style.removeProperty("--reveal-delay");
-            return;
-          }
           revealObserver.observe(el);
-        });
+        }
 
-        var revealSweepTicking = false;
+        // Sweep cadangan saat lompatan scroll berhenti / hashchange agar tidak ada kartu tersembunyi
+        var sweepTimer = 0;
+        var sweepRaf = 0;
         function sweepPendingReveals() {
-          revealSweepTicking = false;
+          sweepRaf = 0;
           var h = window.innerHeight || 800;
+          var pending = document.querySelectorAll(".reveal:not(.is-visible)");
+          if (!pending.length) {
+            window.removeEventListener("scroll", onRevealScrollSweep);
+            window.removeEventListener("hashchange", onRevealHashSweep);
+            return;
+          }
+          var toReveal = [];
           var remaining = 0;
-          document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
-            var r = el.getBoundingClientRect();
+          for (var j = 0; j < pending.length; j++) {
+            var node = pending[j];
+            var r = node.getBoundingClientRect();
             if (r.width > 0 && r.height > 0) {
-              if (r.top < h + 40) {
-                settleReveal(el);
-                if (revealObserver) revealObserver.unobserve(el);
-              } else {
-                remaining++;
-              }
+              if (r.top < h + 40) toReveal.push(node);
+              else remaining++;
             }
-          });
+          }
+          for (var k = 0; k < toReveal.length; k++) {
+            settleReveal(toReveal[k]);
+            if (revealObserver) revealObserver.unobserve(toReveal[k]);
+          }
           if (remaining === 0 && !document.querySelector(".reveal:not(.is-visible)")) {
             window.removeEventListener("scroll", onRevealScrollSweep);
+            window.removeEventListener("hashchange", onRevealHashSweep);
           }
         }
         function onRevealScrollSweep() {
-          if (revealSweepTicking) return;
-          revealSweepTicking = true;
-          window.requestAnimationFrame(sweepPendingReveals);
+          if (sweepTimer) window.clearTimeout(sweepTimer);
+          sweepTimer = window.setTimeout(function () {
+            sweepTimer = 0;
+            if (!sweepRaf) sweepRaf = window.requestAnimationFrame(sweepPendingReveals);
+          }, 120);
+        }
+        function onRevealHashSweep() {
+          if (!sweepRaf) sweepRaf = window.requestAnimationFrame(sweepPendingReveals);
         }
         window.addEventListener("scroll", onRevealScrollSweep, { passive: true });
-        window.addEventListener("hashchange", onRevealScrollSweep, { passive: true });
+        window.addEventListener("hashchange", onRevealHashSweep, { passive: true });
       }
 
       var PARALLAX_VARS = [
@@ -4113,55 +4412,154 @@
       ];
 
       function resetHeroParallax() {
-        if (!heroParallaxEl) return;
+        if (parallaxRafId) {
+          window.cancelAnimationFrame(parallaxRafId);
+          parallaxRafId = 0;
+        }
+        lastParallaxNow = null;
+        targetParallaxP = 0;
+        currentParallaxP = 0;
+        lastRenderedParallaxP = -1;
+        heroPlaneApi.setParallaxY(0);
+        if (!heroParallaxEl || !parallaxNodes) return;
         PARALLAX_VARS.forEach(function (name) {
           heroParallaxEl.style.setProperty(name, (name.indexOf("--pr-") === 0 || name === "--rx-card") ? "0deg" : "0px");
         });
-        lastParallaxP = -1;
+        for (var i = 0; i < parallaxNodes.far.length; i++) {
+          parallaxNodes.far[i].style.transform = "";
+        }
+        if (parallaxNodes.midFr) parallaxNodes.midFr.style.transform = "";
+        if (parallaxNodes.midDe) parallaxNodes.midDe.style.transform = "";
+        if (parallaxNodes.midEs) parallaxNodes.midEs.style.transform = "";
+        if (parallaxNodes.routeSvg) parallaxNodes.routeSvg.style.transform = "";
+        if (parallaxNodes.card) parallaxNodes.card.style.transform = "";
+        if (parallaxNodes.postmark) parallaxNodes.postmark.style.transform = "";
+        if (parallaxNodes.stamp) parallaxNodes.stamp.style.transform = "";
+        if (parallaxNodes.logo) parallaxNodes.logo.style.transform = "";
+        if (parallaxNodes.stripPlane) parallaxNodes.stripPlane.style.transform = "";
       }
 
-      function applyHeroParallax() {
-        if (!heroParallaxEl || reducedMotion) return;
+      function renderHeroParallax(p) {
+        if (!parallaxNodes || reducedMotion) return;
+        if (Math.abs(p - lastRenderedParallaxP) < 0.0004) return;
+        lastRenderedParallaxP = p;
+
+        var f = parallaxIsMobile ? 0.42 : 1;
+        var pyFar = (p * 14 * f).toFixed(2) + "px";
+        var pyMidFr = (p * 24 * f).toFixed(2) + "px";
+        var pyMidDe = (p * 34 * f).toFixed(2) + "px";
+        var pyMidEs = (p * 26 * f).toFixed(2) + "px";
+        var pyRoute = (p * -12 * f).toFixed(2) + "px";
+        var pyPlane = p * -22 * f;
+        var pyCard = (p * -10 * f).toFixed(2) + "px";
+        var rxCard = (parallaxIsMobile ? 0 : p * 1.6).toFixed(2) + "deg";
+        var pyPostmark = (p * -12 * f).toFixed(2) + "px";
+        var rPostmark = (-1.2 + p * -1.8 * f).toFixed(2) + "deg";
+        var pyStamp = (p * -16 * f).toFixed(2) + "px";
+        var rStamp = (-3 + p * 2.6 * f).toFixed(2) + "deg";
+        var pyLogo = (p * -20 * f).toFixed(2) + "px";
+        var rLogo = (4 + p * -3.5 * f).toFixed(2) + "deg";
+        var pxStrip = (p * 14 * f).toFixed(2) + "px";
+
+        for (var i = 0; i < parallaxNodes.far.length; i++) {
+          parallaxNodes.far[i].style.transform = "translate3d(0, " + pyFar + ", 0)";
+        }
+        if (parallaxNodes.midFr) parallaxNodes.midFr.style.transform = "translate3d(0, " + pyMidFr + ", 0)";
+        if (parallaxNodes.midDe) parallaxNodes.midDe.style.transform = "translate3d(0, " + pyMidDe + ", 0)";
+        if (parallaxNodes.midEs) parallaxNodes.midEs.style.transform = "translate3d(0, " + pyMidEs + ", 0)";
+        if (parallaxNodes.routeSvg) parallaxNodes.routeSvg.style.transform = "translate3d(0, " + pyRoute + ", 0)";
+        if (parallaxNodes.card) parallaxNodes.card.style.transform = "translate3d(0, " + pyCard + ", 0) rotate(-0.8deg) rotateX(" + rxCard + ")";
+        if (parallaxNodes.postmark) parallaxNodes.postmark.style.transform = "translate3d(0, " + pyPostmark + ", 0) rotate(" + rPostmark + ")";
+        if (parallaxNodes.stamp) parallaxNodes.stamp.style.transform = "translate3d(0, " + pyStamp + ", 0) rotate(" + rStamp + ")";
+        if (parallaxNodes.logo) parallaxNodes.logo.style.transform = "translate3d(0, " + pyLogo + ", 0) rotate(" + rLogo + ")";
+        if (parallaxNodes.stripPlane) parallaxNodes.stripPlane.style.transform = "translate3d(" + pxStrip + ", -50%, 0)";
+        heroPlaneApi.setParallaxY(pyPlane);
+      }
+
+      function computeTargetParallax() {
         var y = window.scrollY || window.pageYOffset || 0;
         var range = parallaxHeroHeight || 520;
-        var p = Math.max(0, Math.min(1, y / range));
-        if (Math.abs(p - lastParallaxP) < 0.001) return;
-        lastParallaxP = p;
+        return Math.max(0, Math.min(1, y / range));
+      }
 
-        var isMobile = window.innerWidth < 768;
-        var f = isMobile ? 0.42 : 1;
+      function parallaxTick(now) {
+        if (reducedMotion) {
+          parallaxRafId = 0;
+          lastParallaxNow = null;
+          return;
+        }
+        if (lastParallaxNow === null) {
+          lastParallaxNow = now;
+        }
+        var dt = Math.min(64, Math.max(0, now - lastParallaxNow));
+        lastParallaxNow = now;
+        var factor = parallaxIsMobile ? 0.24 : 0.14;
+        var alpha = dt > 0 ? (1 - Math.pow(1 - factor, dt / 16.6667)) : factor;
+        currentParallaxP += (targetParallaxP - currentParallaxP) * alpha;
+        if (Math.abs(targetParallaxP - currentParallaxP) < 0.0005) {
+          currentParallaxP = targetParallaxP;
+          renderHeroParallax(currentParallaxP);
+          parallaxRafId = 0;
+          lastParallaxNow = null;
+          return;
+        }
+        renderHeroParallax(currentParallaxP);
+        parallaxRafId = window.requestAnimationFrame(parallaxTick);
+      }
 
-        heroParallaxEl.style.setProperty("--py-far", (p * 14 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--py-mid-fr", (p * 24 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--py-mid-de", (p * 34 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--py-mid-es", (p * 26 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--py-route", (p * -12 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--py-plane", (p * -22 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--py-card", (p * -10 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--rx-card", (isMobile ? 0 : p * 1.6).toFixed(2) + "deg");
-        heroParallaxEl.style.setProperty("--py-postmark", (p * -12 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--pr-postmark", (p * -1.8 * f).toFixed(2) + "deg");
-        heroParallaxEl.style.setProperty("--py-stamp", (p * -16 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--pr-stamp", (p * 2.6 * f).toFixed(2) + "deg");
-        heroParallaxEl.style.setProperty("--py-logo", (p * -20 * f).toFixed(2) + "px");
-        heroParallaxEl.style.setProperty("--pr-logo", (p * -3.5 * f).toFixed(2) + "deg");
-        heroParallaxEl.style.setProperty("--px-strip-plane", (p * 14 * f).toFixed(2) + "px");
+      function scheduleParallax() {
+        if (reducedMotion) return;
+        targetParallaxP = computeTargetParallax();
+        if (!heroInView) {
+          currentParallaxP = targetParallaxP;
+          renderHeroParallax(currentParallaxP);
+          if (parallaxRafId) {
+            window.cancelAnimationFrame(parallaxRafId);
+            parallaxRafId = 0;
+            lastParallaxNow = null;
+          }
+          return;
+        }
+        if (Math.abs(targetParallaxP - currentParallaxP) < 0.0005) {
+          currentParallaxP = targetParallaxP;
+          renderHeroParallax(currentParallaxP);
+          return;
+        }
+        if (!parallaxRafId) {
+          lastParallaxNow = null;
+          parallaxRafId = window.requestAnimationFrame(parallaxTick);
+        }
       }
 
       function onParallaxScroll() {
-        if (reducedMotion || parallaxTicking) return;
-        parallaxTicking = true;
-        window.requestAnimationFrame(function () {
-          parallaxTicking = false;
-          applyHeroParallax();
-        });
+        scheduleParallax();
       }
 
       function measureParallax() {
         if (!heroParallaxEl) return;
         parallaxHeroHeight = Math.max(320, heroParallaxEl.offsetHeight || 520);
-        lastParallaxP = -1;
-        if (!reducedMotion) applyHeroParallax();
+        parallaxIsMobile = window.innerWidth < 768;
+        lastRenderedParallaxP = -1;
+        if (!reducedMotion) {
+          targetParallaxP = computeTargetParallax();
+          currentParallaxP = targetParallaxP;
+          renderHeroParallax(currentParallaxP);
+        }
+      }
+
+      function syncHeroActivity() {
+        var active = heroInView && !document.hidden;
+        if (heroParallaxEl) {
+          heroParallaxEl.classList.toggle("is-offscreen", !active);
+        }
+        heroPlaneApi.setActive(active);
+        if (!active && parallaxRafId) {
+          window.cancelAnimationFrame(parallaxRafId);
+          parallaxRafId = 0;
+          lastParallaxNow = null;
+        } else if (active && !reducedMotion) {
+          scheduleParallax();
+        }
       }
 
       function initHeroParallax() {
@@ -4175,8 +4573,18 @@
           parallaxActive = true;
           window.addEventListener("scroll", onParallaxScroll, { passive: true });
           window.addEventListener("resize", measureParallax, { passive: true });
+          document.addEventListener("visibilitychange", syncHeroActivity);
+          if ("IntersectionObserver" in window && !heroObserver) {
+            heroObserver = new IntersectionObserver(function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                heroInView = entries[i].isIntersecting;
+              }
+              syncHeroActivity();
+            }, { threshold: 0, rootMargin: "160px 0px" });
+            heroObserver.observe(heroParallaxEl);
+          }
         }
-        applyHeroParallax();
+        syncHeroActivity();
       }
 
       function destroyCardTilt() {
@@ -4189,6 +4597,17 @@
         if (reducedMotion || !finePointerQuery || !finePointerQuery.matches) return;
 
         var cards = document.querySelectorAll(".dest-card, .ticket-card, .mode-card, .other-card");
+        var rectCacheClearers = [];
+        function clearRectCaches() {
+          for (var i = 0; i < rectCacheClearers.length; i++) rectCacheClearers[i]();
+        }
+        window.addEventListener("scroll", clearRectCaches, { passive: true });
+        window.addEventListener("resize", clearRectCaches, { passive: true });
+        tiltCleanupFns.push(function () {
+          window.removeEventListener("scroll", clearRectCaches);
+          window.removeEventListener("resize", clearRectCaches);
+        });
+
         cards.forEach(function (card) {
           var maxTilt = (card.classList.contains("dest-card") || card.classList.contains("ticket-card")) ? 4 : 3;
           var rafId = 0;
@@ -4196,6 +4615,9 @@
           var nextRy = 0;
           var nextGx = 50;
           var nextGy = 35;
+          var cachedRect = null;
+
+          rectCacheClearers.push(function () { cachedRect = null; });
 
           function renderTilt() {
             rafId = 0;
@@ -4210,6 +4632,7 @@
           function onEnter(e) {
             if (reducedMotion || e.pointerType === "touch" || window.innerWidth < 768) return;
             card.classList.add("is-visible", "is-settled", "is-tilting");
+            cachedRect = card.getBoundingClientRect();
           }
 
           function onMove(e) {
@@ -4217,7 +4640,7 @@
             if (!card.classList.contains("is-tilting")) {
               card.classList.add("is-visible", "is-settled", "is-tilting");
             }
-            var rect = card.getBoundingClientRect();
+            var rect = cachedRect || (cachedRect = card.getBoundingClientRect());
             if (!rect.width || !rect.height) return;
             var px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
             var py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
@@ -4229,6 +4652,7 @@
           }
 
           function onLeave() {
+            cachedRect = null;
             if (rafId) {
               window.cancelAnimationFrame(rafId);
               rafId = 0;
@@ -4257,6 +4681,7 @@
       if (motionQuery) {
         var onMotionChange = function (e) {
           reducedMotion = Boolean(e.matches);
+          heroPlaneApi.setReducedMotion(reducedMotion);
           if (reducedMotion) {
             if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
             document.documentElement.classList.remove("js-ready");
@@ -4285,58 +4710,6 @@
       initScrollReveal();
       initHeroParallax();
       initCardTilt();
-
-      /* Animasi pesawat hero mengikuti kurva M 70 218 Q 450 56 830 208 (mulus & tanpa lompatan) */
-      (function initHeroPlane() {
-        var wrap = document.querySelector(".hero-scene-wrap");
-        var plane = document.querySelector(".hero-plane-html");
-        if (!wrap || !plane) return;
-
-        var p0 = { x: 70 / 900, y: 218 / 360 };
-        var p1 = { x: 450 / 900, y: 56 / 360 };
-        var p2 = { x: 830 / 900, y: 208 / 360 };
-
-        function place(t) {
-          var rect = wrap.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          var u = 1 - t;
-          var x = u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x;
-          var y = u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y;
-          var dx = (2 * u * (p1.x - p0.x) + 2 * t * (p2.x - p1.x)) * rect.width;
-          var dy = (2 * u * (p1.y - p0.y) + 2 * t * (p2.y - p1.y)) * rect.height;
-          var angle = Math.atan2(dy, dx) * (180 / Math.PI);
-          var op = 1;
-          if (t < 0.08) op = t / 0.08;
-          else if (t > 0.92) op = (1 - t) / 0.08;
-          plane.style.left = (x * 100).toFixed(2) + "%";
-          plane.style.top = (y * 100).toFixed(2) + "%";
-          plane.style.opacity = op.toFixed(3);
-          plane.style.transform = "translate3d(0, var(--py-plane, 0px), 0) translate(-50%, -50%) rotate(" + angle.toFixed(2) + "deg)";
-        }
-
-        if (reducedMotion) {
-          place(0.5);
-          plane.style.opacity = "1";
-          window.addEventListener("resize", function () { place(0.5); }, { passive: true });
-          return;
-        }
-
-        var duration = 9000;
-        var start = null;
-        function tick(now) {
-          if (reducedMotion) {
-            place(0.5);
-            plane.style.opacity = "1";
-            return;
-          }
-          if (start === null) start = now - duration * 0.25;
-          var t = ((now - start) % duration) / duration;
-          place(t);
-          window.requestAnimationFrame(tick);
-        }
-        place(0.25);
-        window.requestAnimationFrame(tick);
-      })();
 
       document.querySelectorAll("[data-carousel-dots]").forEach(function (dotsWrap) {
         var selector = dotsWrap.getAttribute("data-carousel-dots");
