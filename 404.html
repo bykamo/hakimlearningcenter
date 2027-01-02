@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Halaman Tidak Ditemukan (404) | Hakim Learning Center</title>
   <meta name="description" content="Halaman yang kamu cari tidak ditemukan. Kembali ke beranda Hakim Learning Center atau hubungi admin WhatsApp." />
   <meta name="robots" content="noindex, nofollow" />
@@ -45,6 +45,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      touch-action: manipulation;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -66,6 +70,7 @@
         linear-gradient(155deg, var(--paris-950) 0%, var(--paris-900) 52%, var(--paris-800) 100%);
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
+      touch-action: manipulation;
     }
 
     /* Floating Pill Navbar */
