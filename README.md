@@ -2,7 +2,7 @@
 
 # Hakim Learning Center
 
-Situs statis resmi **Hakim Learning Center** — kursus Bahasa Prancis, Jerman, dan Spanyol level **A1–B1** dengan kelas online jam fleksibel untuk seluruh Indonesia dan kelas offline tatap muka di **Pare**, Jawa Timur.
+Situs statis resmi **Hakim Learning Center** — kursus Bahasa Prancis, Jerman, dan Spanyol level **A1–B1**. **Kelas Reguler & Intensif** khusus offline tatap muka di **Pare**, Jawa Timur; **Private Class (1-on-1)** tersedia online (Google Meet 60 menit/meeting, jam fleksibel) dan offline di Pare.
 
 - **Live:** https://hakimlc.web.id
 - **WhatsApp Admin:** [+62 823-3265-7247](https://wa.me/6282332657247)
@@ -37,11 +37,11 @@ Situs statis resmi **Hakim Learning Center** — kursus Bahasa Prancis, Jerman, 
 ## Catatan Fakta Penting
 
 - **Level & bahasa:** Bahasa Prancis (FR), Bahasa Jerman (DE), dan Bahasa Spanyol (ES) level **A1–B1** secara bertahap dari dasar.
-- **Mode belajar:** Kelas **online** dengan jam fleksibel untuk peserta dari seluruh Indonesia, serta kelas **offline** tatap muka di **Pare** (Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur).
+- **Mode belajar:** **Kelas Reguler & Intensif** hanya **offline** tatap muka di **Pare** (Jl. Krakatau No. 62, Tulungrejo, Pare, Jawa Timur). **Private Class (1-on-1)** tersedia **online** via Google Meet (60 menit/meeting, jam fleksibel) untuk seluruh Indonesia dan **offline** tatap muka di Pare.
 - **Jam layanan (profil Google):** Senin–Jumat 07.00–17.00 WIB, Sabtu 08.00–12.00 WIB, Minggu tutup.
 - **Harga & program resmi (Prancis / Jerman / Spanyol):**
-  - **Kelas Reguler:** Rp1.200.000 — 1 bulan (4 pekan), 1,5 jam/hari Senin–Jumat, fasilitas buku pelajaran, softcopy & audio materi, dan e-certificate.
-  - **Kelas Intensif:** Rp2.300.000 — 1 bulan (4 pekan), 3 jam/hari (180 menit) Senin–Jumat, tanpa minimal kuota, fasilitas buku pelajaran, softcopy & audio materi, dan e-certificate (Prancis A1.1: Méthode de Français Tendance A1, Cahier d'activité Tendance A1, video & audio Tendance A1; Jerman A1.1: Netzwerk Kursbuch A1.1, Hören und Sprechen A1.1, Grammatik Übungen A1.1, kelas baru dibuka tiap bulan).
-  - **Private Class (1-on-1):** 5 jam Rp495.000 · 10 jam Rp950.000 · 20 jam Rp1.850.000 — via Google Meet 60 menit/meeting (online), flexible time, bisa request materi, free soft-copy materi & free e-certificate tiap selesai program; cetak buku +Rp100.000 (kelas offline).
+  - **Kelas Reguler (khusus offline di Pare):** Rp1.200.000/bulan (4 pekan), 1,5 jam/hari Senin–Jumat. Level **A1 ditempuh 4 bulan** (total A1: 4 × Rp1.200.000 = Rp4.800.000). Durasi A2 dan B1 tidak ditetapkan tetap. Fasilitas buku pelajaran, softcopy & audio materi, dan e-certificate.
+  - **Kelas Intensif (khusus offline di Pare):** Rp2.300.000/bulan (4 pekan), 3 jam/hari (180 menit) Senin–Jumat, tanpa minimal kuota. Level **A1 ditempuh 2 bulan** (total A1: 2 × Rp2.300.000 = Rp4.600.000). Durasi A2 dan B1 tidak ditetapkan tetap. Fasilitas buku pelajaran, softcopy & audio materi, dan e-certificate (Prancis A1.1: Méthode de Français Tendance A1, Cahier d'activité Tendance A1, video & audio Tendance A1; Jerman A1.1: Netzwerk Kursbuch A1.1, Hören und Sprechen A1.1, Grammatik Übungen A1.1, kelas baru dibuka tiap bulan).
+  - **Private Class (1-on-1, online & offline di Pare):** 5 jam Rp495.000 · 10 jam Rp950.000 · 20 jam Rp1.850.000 — progres tergantung kecepatan siswa & variatif tiap peserta; via Google Meet 60 menit/meeting (online), flexible time, bisa request materi, free soft-copy materi & free e-certificate tiap selesai program; cetak buku +Rp100.000 (kelas offline).
 - **Jadwal & pendaftaran:** Konfirmasi jadwal terbaru dan pendaftaran dilakukan langsung melalui **WhatsApp admin** (`+62 823-3265-7247`).
 - **Pengelolaan aset:** File `CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt`, `404.html`, gambar dan ikon berada di `assets/`.
